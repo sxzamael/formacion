@@ -1,0 +1,1555 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Using nullsafe property access "\?\-\>nombre" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Concerns/FiltraAvance.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Pages/Agenda.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nombre\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Filament/Pages/Agenda.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Pages/Agenda.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nombre" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Pages/Agenda.php
+
+		-
+			message: '#^Method App\\Filament\\Pages\\Comparativo\:\:filtros\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Pages/Comparativo.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Filament/Pages/Comparativo.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Filament/Pages/Comparativo.php
+
+		-
+			message: '#^Method App\\Filament\\Pages\\Control\:\:filtros\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Pages/Control.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>ejercicio" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Pages/Control.php
+
+		-
+			message: '#^Method App\\Filament\\Pages\\Formadores\:\:filtros\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Pages/Formadores.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>ejercicio" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Pages/Formadores.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nombre" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Pages/GuiaProgramacion.php
+
+		-
+			message: '#^Parameter \#1 \$rules of method Filament\\Pages\\BasePage\:\:validate\(\) expects array\<string, array\<mixed\>\>\|null, array\<string, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Pages/MetasPorZona.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\CatalogoRafResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/CatalogoRafResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CatalogoRaf\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CatalogoRaf\>\:\:\$etapa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CatalogoRaf\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CatalogoRaf\>\:\:\$horas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CatalogoRaf\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CatalogoRaf\>\:\:\$modalidad\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CatalogoRaf\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CatalogoRaf\>\:\:\$nombre\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CatalogoRaf\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CatalogoRaf\>\:\:\$sesiones\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CatalogoRaf\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CatalogoRaf\>\:\:\$tematica\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\CatalogoRaf\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CatalogoRaf\>\:\:\$tipo_evento\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$etiqueta\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\EventoResource\:\:asegurar\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\EventoResource\:\:asegurar\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/EventoResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$fecha_fin\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource/Pages/CreateEvento.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$fecha_inicio\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource/Pages/CreateEvento.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$formador_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource/Pages/CreateEvento.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource/Pages/CreateEvento.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nombre\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource/Pages/ViewEvento.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource/RelationManagers/ParticipantesRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:figuras\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: app/Filament/Resources/EventoResource/RelationManagers/ParticipantesRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Support\\Collection\:\:modelKeys\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/EventoResource/RelationManagers/ParticipantesRelationManager.php
+
+		-
+			message: '#^Parameter \#2 \$evento of method App\\Services\\Guia\:\:candidatos\(\) expects App\\Models\\Evento, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/EventoResource/RelationManagers/ParticipantesRelationManager.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\FechaClaveResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/FechaClaveResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$cursos\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/FiguraResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$reuniones\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/FiguraResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$visitas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/FiguraResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:conEstatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/FiguraResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:anotaciones\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/FiguraResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\FiguraResource\:\:camposAnotacion\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/FiguraResource.php
+
+		-
+			message: '#^Parameter \#2 \$direction of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:orderBy\(\) expects ''asc''\|''desc''\|SortDirection, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/FiguraResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>ejercicio" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/FiguraResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\FiguraResource\\Pages\\ListFiguras\:\:avisar\(\) has parameter \$r with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/FiguraResource/Pages/ListFiguras.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nombre_completo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/FiguraResource/Pages/ViewFigura.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nombre\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/FiguraResource/RelationManagers/AnotacionesRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nombre_corto\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/FiguraResource/RelationManagers/AnotacionesRelationManager.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Filament/Resources/FiguraResource/RelationManagers/AnotacionesRelationManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nombre" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/FiguraResource/RelationManagers/AnotacionesRelationManager.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:participaciones\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Resources/FiguraResource/RelationManagers/ConstanciasRelationManager.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\PaefResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/PaefResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>observaciones_importacion" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Resources/PaefResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ejercicio\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Resources/PaefResource/Pages/EditPaef.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\RafImportacionResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/RafImportacionResource.php
+
+		-
+			message: '#^Parameter \#3 \$userId of method App\\Services\\ImportadorRaf\:\:importar\(\) expects int\|null, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/RafImportacionResource/Pages/ListImportaciones.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\ReglaClasificacionResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/ReglaClasificacionResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\RolOperativoResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/RolOperativoResource.php
+
+		-
+			message: '#^Parameter \#1 \$s of static method App\\Filament\\Resources\\SeguimientoResource\:\:anotarNecesidades\(\) expects App\\Models\\Seguimiento, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/SeguimientoResource/Pages/CreateSeguimiento.php
+
+		-
+			message: '#^Parameter \#1 \$s of static method App\\Filament\\Resources\\SeguimientoResource\:\:anotarNecesidades\(\) expects App\\Models\\Seguimiento, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/SeguimientoResource/Pages/EditSeguimiento.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\TemaPaefResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/TemaPaefResource.php
+
+		-
+			message: '#^Method App\\Filament\\Resources\\UserResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Resources/UserResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>mes" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/PresentacionController.php
+
+		-
+			message: '#^Method App\\Models\\Anotacion\:\:autor\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Anotacion.php
+
+		-
+			message: '#^Method App\\Models\\Anotacion\:\:curso\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Anotacion.php
+
+		-
+			message: '#^Method App\\Models\\Anotacion\:\:figura\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Anotacion.php
+
+		-
+			message: '#^Method App\\Models\\Anotacion\:\:tema\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Anotacion.php
+
+		-
+			message: '#^Property App\\Models\\Anotacion\:\:\$user_id \(int\<0, max\>\|null\) does not accept int\|string\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Models/Anotacion.php
+
+		-
+			message: '#^Method App\\Models\\CatalogoRaf\:\:tema\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/CatalogoRaf.php
+
+		-
+			message: '#^Method App\\Models\\Constancia\:\:curso\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Constancia.php
+
+		-
+			message: '#^Method App\\Models\\Constancia\:\:figura\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Constancia.php
+
+		-
+			message: '#^Method App\\Models\\CoordinacionZona\:\:figuras\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/CoordinacionZona.php
+
+		-
+			message: '#^Method App\\Models\\CoordinacionZona\:\:opciones\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/CoordinacionZona.php
+
+		-
+			message: '#^Method App\\Models\\CoordinacionZona\:\:operativas\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/CoordinacionZona.php
+
+		-
+			message: '#^Property App\\Models\\Curso\:\:\$todos with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Curso.php
+
+		-
+			message: '#^Method App\\Models\\Evento\:\:catalogo\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Evento.php
+
+		-
+			message: '#^Method App\\Models\\Evento\:\:figuras\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany does not specify its types\: TRelatedModel, TDeclaringModel, TPivotModel, TAccessor \(2\-4 required\)$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Evento.php
+
+		-
+			message: '#^Method App\\Models\\Evento\:\:formador\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Evento.php
+
+		-
+			message: '#^Method App\\Models\\Evento\:\:rafEvento\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Evento.php
+
+		-
+			message: '#^Method App\\Models\\Evento\:\:tema\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Evento.php
+
+		-
+			message: '#^Method App\\Models\\Evento\:\:zona\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Evento.php
+
+		-
+			message: '#^Property App\\Models\\Evento\:\:\$creado_por \(int\<0, max\>\|null\) does not accept int\|string\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Models/Evento.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$cursos\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$presenciales\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$reuniones\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$visitas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$curso_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$figuraPaef\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tema\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tema_paef_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tipo\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:anotaciones\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:constancias\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:eventos\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany does not specify its types\: TRelatedModel, TDeclaringModel, TPivotModel, TAccessor \(2\-4 required\)$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:formador\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:participaciones\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:rolOperativo\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:scopeConEstatus\(\) has parameter \$q with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:seguimientos\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:temasDominio\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany does not specify its types\: TRelatedModel, TDeclaringModel, TPivotModel, TAccessor \(2\-4 required\)$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\Figura\:\:zona\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>\(Expression\)" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nombre" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/Figura.php
+
+		-
+			message: '#^Method App\\Models\\FiguraPaef\:\:roles\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/FiguraPaef.php
+
+		-
+			message: '#^Method App\\Models\\MetaZona\:\:figuraPaef\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/MetaZona.php
+
+		-
+			message: '#^Method App\\Models\\MetaZona\:\:paef\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/MetaZona.php
+
+		-
+			message: '#^Method App\\Models\\MetaZona\:\:tema\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/MetaZona.php
+
+		-
+			message: '#^Method App\\Models\\Paef\:\:metas\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Paef.php
+
+		-
+			message: '#^Method App\\Models\\Paef\:\:metasZona\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Paef.php
+
+		-
+			message: '#^Method App\\Models\\PaefMeta\:\:figuraPaef\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/PaefMeta.php
+
+		-
+			message: '#^Method App\\Models\\PaefMeta\:\:paef\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/PaefMeta.php
+
+		-
+			message: '#^Method App\\Models\\PaefMeta\:\:tema\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/PaefMeta.php
+
+		-
+			message: '#^Method App\\Models\\RafCambio\:\:registro\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafCambio.php
+
+		-
+			message: '#^Method App\\Models\\RafEvento\:\:curso\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafEvento.php
+
+		-
+			message: '#^Method App\\Models\\RafEvento\:\:registros\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafEvento.php
+
+		-
+			message: '#^Method App\\Models\\RafEvento\:\:tema\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafEvento.php
+
+		-
+			message: '#^Method App\\Models\\RafEvento\:\:zona\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafEvento.php
+
+		-
+			message: '#^Method App\\Models\\RafImportacion\:\:cambios\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafImportacion.php
+
+		-
+			message: '#^Method App\\Models\\RafImportacion\:\:usuario\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafImportacion.php
+
+		-
+			message: '#^Method App\\Models\\RafRegistro\:\:evento\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafRegistro.php
+
+		-
+			message: '#^Method App\\Models\\RafRegistro\:\:figura\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafRegistro.php
+
+		-
+			message: '#^Method App\\Models\\RafRegistro\:\:scopeAcreditados\(\) has parameter \$q with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RafRegistro.php
+
+		-
+			message: '#^Method App\\Models\\ReglaClasificacion\:\:tema\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/ReglaClasificacion.php
+
+		-
+			message: '#^Method App\\Models\\RolOperativo\:\:figuraPaef\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/RolOperativo.php
+
+		-
+			message: '#^Class App\\Models\\Scopes\\ZonaScope implements generic interface Illuminate\\Database\\Eloquent\\Scope but does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Scopes/ZonaScope.php
+
+		-
+			message: '#^Method App\\Models\\Seguimiento\:\:evento\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Seguimiento.php
+
+		-
+			message: '#^Method App\\Models\\Seguimiento\:\:figura\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Seguimiento.php
+
+		-
+			message: '#^Method App\\Models\\Seguimiento\:\:formador\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Seguimiento.php
+
+		-
+			message: '#^Method App\\Models\\Seguimiento\:\:temas\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany does not specify its types\: TRelatedModel, TDeclaringModel, TPivotModel, TAccessor \(2\-4 required\)$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Seguimiento.php
+
+		-
+			message: '#^Method App\\Models\\Seguimiento\:\:zona\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Seguimiento.php
+
+		-
+			message: '#^Method App\\Models\\TemaPaef\:\:opciones\(\) has parameter \$apartados with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/TemaPaef.php
+
+		-
+			message: '#^Method App\\Models\\TemaPaef\:\:opciones\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/TemaPaef.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$figuraPaef\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nombre\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:balance\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:balance\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:base\(\) has parameter \$trimestres with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:comparativo\(\) has parameter \$trimestres with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:comparativo\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:comparativo\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:formadores\(\) should return Illuminate\\Support\\Collection\<int, array\{nombre\: string, zona\: string\|null, meses\: array\<int, int\>, total\: int, usuario\: App\\Models\\User\|null\}\> but returns Illuminate\\Support\\Collection\<int, array\{rfc\: string, nombre\: string, zona_id\: int\|null, zona\: mixed, es_formador\: bool, meses\: array\<int\>, total\: int, usuario\: App\\Models\\User\|null\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:indicadores\(\) has parameter \$trimestres with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:indicadores\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:metas\(\) has parameter \$trimestres with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:participaciones\(\) has parameter \$trimestres with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:porZona\(\) has parameter \$trimestres with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Method App\\Services\\Avance\:\:porZona\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Offset mixed does not exist on array\{\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:sortBy\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,mixed\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Parameter \#1 \$keyBy of method Illuminate\\Support\\Collection\<int,App\\Models\\User\>\:\:keyBy\(\) expects \(callable\(App\\Models\\User, int\)\: string\)\|list\<Closure\|string\>\|string, Closure\(mixed\)\: \(string\|null\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Parameter \#2 \$callback of method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:when\(\) expects \(callable\(Illuminate\\Support\\Collection\<int, array\{rfc\: string, nombre\: string, zona_id\: int\|null, zona\: mixed, es_formador\: bool, meses\: array\<int\>, total\: int, usuario\: App\\Models\\User\|null\}\>, bool\)\: Illuminate\\Support\\Collection\<int, array\{rfc\: string, nombre\: string, zona_id\: int\|null, zona\: mixed, es_formador\: bool, meses\: array\<int\>, total\: int, usuario\: App\\Models\\User\|null\}\>\)\|null, Closure\(mixed\)\: Illuminate\\Support\\Collection\<int, array\{rfc\: string, nombre\: string, zona_id\: int\|null, zona\: mixed, es_formador\: bool, meses\: array\<int\>, total\: int, usuario\: App\\Models\\User\|null\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:values\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,mixed\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nombre_completo" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nombre_formador" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/Avance.php
+
+		-
+			message: '#^Property App\\Models\\RafEvento\:\:\$curso_id \(int\<0, max\>\|null\) does not accept int\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/Clasificador.php
+
+		-
+			message: '#^Property App\\Models\\RafEvento\:\:\$tema_paef_id \(int\<0, max\>\|null\) does not accept int\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/Clasificador.php
+
+		-
+			message: '#^Property App\\Services\\Clasificador\:\:\$reglas with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Clasificador.php
+
+		-
+			message: '#^Property App\\Services\\Clasificador\:\:\$temasCurso type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Clasificador.php
+
+		-
+			message: '#^Method App\\Services\\ControlFiguras\:\:cursos\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/ControlFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ControlFiguras\:\:matriz\(\) should return array\<string, array\{cursos\: array\<int, string\>, meses\: array\<int, int\>\}\> but returns array\<array\{cursos\: array\{\}, meses\: array\{\}\}\|array\{cursos\: non\-empty\-array\<literal\-string&non\-falsy\-string\>, meses\?\: array\<int\<1, max\>\>\}\|array\{cursos\?\: array\<literal\-string&non\-falsy\-string\>, meses\: non\-empty\-array\<int\<1, max\>\>\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/ControlFiguras.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$figura\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/DistribuidorMetas.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$n\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/DistribuidorMetas.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$meta\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/DistribuidorMetas.php
+
+		-
+			message: '#^Cannot cast Illuminate\\Database\\Eloquent\\Model\|null to int\.$#'
+			identifier: cast.int
+			count: 1
+			path: app/Services/DistribuidorMetas.php
+
+		-
+			message: '#^Method App\\Services\\DistribuidorMetas\:\:fila\(\) has parameter \$meta with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/DistribuidorMetas.php
+
+		-
+			message: '#^Method App\\Services\\DistribuidorMetas\:\:fila\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/DistribuidorMetas.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$arg1 of function max expects non\-empty\-array, array\<float\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/DistribuidorMetas.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$arg1 of function min expects non\-empty\-array, array\<float\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/DistribuidorMetas.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>n" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/DistribuidorMetas.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tipo\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Guia.php
+
+		-
+			message: '#^Cannot access property \$anotaciones on App\\Models\\Figura\|int\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Services/Guia.php
+
+		-
+			message: '#^Method App\\Services\\Guia\:\:candidatos\(\) has parameter \$figurasPaef with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Guia.php
+
+		-
+			message: '#^Method App\\Services\\Guia\:\:candidatos\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Guia.php
+
+		-
+			message: '#^Method App\\Services\\Guia\:\:paraZona\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Guia.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Services/Guia.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Services/Guia.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:conAlias\(\) has parameter \$d with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:conAlias\(\) has parameter \$enc with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:conAlias\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:constancias\(\) has parameter \$datos with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:constancias\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:encuesta\(\) has parameter \$datos with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:encuesta\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:guardar\(\) has parameter \$filas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:guardar\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:preparar\(\) has parameter \$f with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:preparar\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:revisarColumnas\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorFiguras\:\:sincronizar\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Offset int\<0, max\>\|false might not exist on list\<\(int\|string\)\>\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Property App\\Services\\ImportadorFiguras\:\:\$roles type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Property App\\Services\\ImportadorFiguras\:\:\$rolesPorNombre type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Property App\\Services\\ImportadorFiguras\:\:\$zonas type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>year" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/ImportadorFiguras.php
+
+		-
+			message: '#^Binary operation "\+" between int\|string and 1 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: app/Services/ImportadorPaef.php
+
+		-
+			message: '#^Binary operation "\-" between int\|string and 1 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 2
+			path: app/Services/ImportadorPaef.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorPaef\:\:compararConResumen\(\) has parameter \$metas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorPaef.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorPaef\:\:leerEce\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorPaef.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorPaef\:\:textos\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorPaef.php
+
+		-
+			message: '#^Parameter \#1 \$string of function mb_substr expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/ImportadorPaef.php
+
+		-
+			message: '#^Property App\\Services\\ImportadorPaef\:\:\$avisos type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorPaef.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Services/ImportadorPaef.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 1
+			path: app/Services/ImportadorPaef.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:actualizar\(\) has parameter \$fila with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:completarFiguras\(\) has parameter \$avisos with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:completarFiguras\(\) has parameter \$filas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:conciliarAgenda\(\) has parameter \$claves with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:encabezados\(\) has parameter \$celdas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:encabezados\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:guardarEventos\(\) has parameter \$grupos with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:guardarEventos\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:retirarAusentes\(\) has parameter \$existentes with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:retirarAusentes\(\) has parameter \$vistos with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:revisar\(\) has parameter \$eventos with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:revisar\(\) has parameter \$grupos with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:revisar\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:roles\(\) has parameter \$avisos with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:roles\(\) has parameter \$filas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\ImportadorRaf\:\:roles\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Property App\\Models\\RafEvento\:\:\$curso_id \(int\<0, max\>\|null\) does not accept int\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Property App\\Models\\RafEvento\:\:\$tema_paef_id \(int\<0, max\>\|null\) does not accept int\|null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Property App\\Models\\RafImportacion\:\:\$figuras_nuevas \(int\<0, max\>\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>year" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/ImportadorRaf.php
+
+		-
+			message: '#^Method App\\Services\\LectorExcel\:\:abrir\(\) has parameter \$hojas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/LectorExcel.php
+
+		-
+			message: '#^Method App\\Services\\LectorExcel\:\:matriz\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/LectorExcel.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$cursos\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$presenciales\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$reuniones\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$visitas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$etiqueta\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nombre\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Method App\\Services\\ReporteExcel\:\:hoja\(\) has parameter \$anchos with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Method App\\Services\\ReporteExcel\:\:hoja\(\) has parameter \$encabezados with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Method App\\Services\\ReporteExcel\:\:hoja\(\) has parameter \$filas with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Evento\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Figura\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 3
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Evento\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Figura\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 3
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<int, mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 3
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<int, mixed\>\>\:\:values\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<mixed\>\>\:\:all\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>nombre" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/ReporteExcel.php
+
+		-
+			message: '#^Method App\\Support\\Carga\:\:procesar\(\) has parameter \$datos with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Support/Carga.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\|Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Support/Iniciales.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>trimestre" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Support/Periodo.php
+
+		-
+			message: '#^Offset ''A01''\|''A02''\|''C01''\|''C02''\|''C03''\|''C04''\|''C05''\|''E01''\|''E02''\|''E03''\|''E04''\|''E05''\|''E06''\|''E07''\|''E08''\|''E09''\|''N00''\|''N01''\|''N02''\|''N03''\|''N04''\|''N05''\|''N06'' might not exist on non\-empty\-array\{N00\?\: int\<0, max\>, N01\?\: int\<0, max\>, N02\?\: int\<0, max\>, N03\?\: int\<0, max\>, N04\?\: int\<0, max\>, N05\?\: int\<0, max\>, N06\?\: int\<0, max\>, E01\?\: int\<0, max\>, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: database/seeders/CatalogosSeeder.php
+
+		-
+			message: '#^Offset ''A01''\|''A02''\|''C01''\|''C02''\|''C03''\|''C04''\|''C05''\|''E01''\|''E02''\|''E03''\|''E04''\|''E05''\|''E06''\|''E08''\|''E09''\|''N00''\|''N01''\|''N02''\|''N03''\|''N04''\|''N05''\|''N06'' might not exist on non\-empty\-array\{N00\?\: int\<0, max\>, N01\?\: int\<0, max\>, N02\?\: int\<0, max\>, N03\?\: int\<0, max\>, N04\?\: int\<0, max\>, N05\?\: int\<0, max\>, N06\?\: int\<0, max\>, E01\?\: int\<0, max\>, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: database/seeders/CatalogosSeeder.php
+
+		-
+			message: '#^Offset ''E01''\|''E02''\|''E03''\|''E04''\|''E07''\|''E08''\|''E09'' might not exist on non\-empty\-array\{N00\?\: int\<0, max\>, N01\?\: int\<0, max\>, N02\?\: int\<0, max\>, N03\?\: int\<0, max\>, N04\?\: int\<0, max\>, N05\?\: int\<0, max\>, N06\?\: int\<0, max\>, E01\?\: int\<0, max\>, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: database/seeders/CatalogosSeeder.php
+
+		-
+			message: '#^Offset ''N04''\|''N05'' might not exist on non\-empty\-array\{N00\?\: int\<0, max\>, N01\?\: int\<0, max\>, N02\?\: int\<0, max\>, N03\?\: int\<0, max\>, N04\?\: int\<0, max\>, N05\?\: int\<0, max\>, N06\?\: int\<0, max\>, E01\?\: int\<0, max\>, \.\.\.\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: database/seeders/CatalogosSeeder.php
+
+		-
+			message: '#^Binary operation "\." between ''Cuenta lista\. Entra…'' and array\|bool\|float\|int\|string\|null results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: routes/console.php
+
+		-
+			message: '#^Parameter \#1 \$conexion of method App\\Services\\ImportadorFiguras\:\:revisarColumnas\(\) expects string, array\|bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: routes/console.php
+
+		-
+			message: '#^Parameter \#1 \$conexion of method App\\Services\\ImportadorFiguras\:\:sincronizar\(\) expects string, array\|bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: routes/console.php
+
+		-
+			message: '#^Parameter \#1 \$num of function number_format expects float, float\|int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: routes/console.php
+
+		-
+			message: '#^Parameter \#1 \$ruta of method App\\Services\\ImportadorFiguras\:\:importar\(\) expects string, array\|bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: routes/console.php
+
+		-
+			message: '#^Parameter \#1 \$ruta of method App\\Services\\ImportadorPaef\:\:importar\(\) expects string, array\|bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: routes/console.php
+
+		-
+			message: '#^Parameter \#1 \$ruta of method App\\Services\\ImportadorRaf\:\:importar\(\) expects string, array\|bool\|float\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: routes/console.php
+
+		-
+			message: '#^Parameter \#1 \$string of method Illuminate\\Console\\Command\:\:info\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: routes/console.php

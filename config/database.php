@@ -99,6 +99,20 @@ return [
             'sslmode' => env('DB_SSLMODE', 'prefer'),
         ],
 
+        // Solo lectura: base Acreditacion, de donde sale el padrón de figuras (SASA)
+        'sasa' => [
+            'driver' => 'sqlsrv',
+            'host' => env('SASA_HOST'),
+            'port' => env('SASA_PORT', '1433'),
+            'database' => env('SASA_DATABASE', 'Acreditacion'),
+            'username' => env('SASA_USERNAME'),
+            'password' => env('SASA_PASSWORD'),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'encrypt' => env('SASA_ENCRYPT', 'yes'),
+            'trust_server_certificate' => env('SASA_TRUST_SERVER_CERTIFICATE', 'false'),
+        ],
+
         'sqlsrv' => [
             'driver' => 'sqlsrv',
             'url' => env('DB_URL'),

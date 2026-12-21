@@ -1,6 +1,31 @@
 <?php
 
 declare(strict_types=1);
+use App\Filament\Pages\Agenda;
+use App\Filament\Pages\Balance;
+use App\Filament\Pages\Comparativo;
+use App\Filament\Pages\Control;
+use App\Filament\Pages\Formadores;
+use App\Filament\Pages\GuiaProgramacion;
+use App\Filament\Pages\MetasPorZona;
+use App\Filament\Pages\Tablero;
+use App\Filament\Resources\CatalogoRafResource;
+use App\Filament\Resources\EventoResource;
+use App\Filament\Resources\FechaClaveResource;
+use App\Filament\Resources\FiguraResource;
+use App\Filament\Resources\PaefResource;
+use App\Filament\Resources\RafEventoResource;
+use App\Filament\Resources\RafImportacionResource;
+use App\Filament\Resources\ReglaClasificacionResource;
+use App\Filament\Resources\RolOperativoResource;
+use App\Filament\Resources\SeguimientoResource;
+use App\Filament\Resources\TemaPaefResource;
+use App\Filament\Resources\UserResource;
+use App\Filament\Widgets\AvancePorZona;
+use App\Filament\Widgets\AvanceTrimestral;
+use App\Filament\Widgets\Indicadores;
+use App\Filament\Widgets\ProximosEventos;
+use App\Filament\Widgets\Rezagos;
 use BezhanSalleh\FilamentShield\Resources\Roles\RoleResource;
 use Filament\Pages\Dashboard;
 use Filament\Widgets\AccountWidget;
@@ -195,7 +220,19 @@ return [
             ],
         ],
         'exclude' => [
-            //
+            // El módulo de seguimiento trae sus propias políticas por rol y zona
+            CatalogoRafResource::class,
+            EventoResource::class,
+            FechaClaveResource::class,
+            FiguraResource::class,
+            PaefResource::class,
+            RafEventoResource::class,
+            RafImportacionResource::class,
+            ReglaClasificacionResource::class,
+            RolOperativoResource::class,
+            SeguimientoResource::class,
+            TemaPaefResource::class,
+            UserResource::class,
         ],
     ],
 
@@ -215,6 +252,14 @@ return [
         'prefix' => 'view',
         'exclude' => [
             Dashboard::class,
+            Agenda::class,
+            Balance::class,
+            Comparativo::class,
+            Control::class,
+            Formadores::class,
+            GuiaProgramacion::class,
+            MetasPorZona::class,
+            Tablero::class,
         ],
     ],
 
@@ -235,6 +280,11 @@ return [
         'exclude' => [
             AccountWidget::class,
             FilamentInfoWidget::class,
+            AvancePorZona::class,
+            AvanceTrimestral::class,
+            Indicadores::class,
+            ProximosEventos::class,
+            Rezagos::class,
         ],
     ],
 

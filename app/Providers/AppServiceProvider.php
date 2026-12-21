@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use BezhanSalleh\FilamentShield\Facades\FilamentShield;
 use Carbon\CarbonImmutable;
+use Filament\Tables\Table;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
@@ -26,6 +27,19 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->configureAuthorization();
+        $this->configureSeguimiento();
+    }
+
+    /**
+     * Ajustes del módulo de seguimiento a la formación.
+     */
+    protected function configureSeguimiento(): void
+    {
+        // Miles con coma, como en México
+        Table::configureUsing(fn (Table $table) => $table->defaultNumberLocale('es_MX'));
+
+        // Livewire limita las cargas a 12 MB y el libro BD FORMACIÓN pesa 19
+        config(['livewire.temporary_file_upload.rules' => ['required', 'file', 'max:40960']]);
     }
 
     /**

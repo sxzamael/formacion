@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\RolUsuario;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -33,6 +34,7 @@ class UserFactory extends Factory
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
+            'activo' => true,
         ];
     }
 
@@ -56,5 +58,25 @@ class UserFactory extends Factory
             'two_factor_recovery_codes' => encrypt(json_encode(['recovery-code-1'])),
             'two_factor_confirmed_at' => now(),
         ]);
+    }
+
+    public function direccion(): static
+    {
+        return $this->conRol(RolUsuario::Direccion, null);
+    }
+
+    public function coordinador(int $zona = 1): static
+    {
+        return $this->conRol(RolUsuario::Coordinador, $zona);
+    }
+
+    public function formador(int $zona = 1): static
+    {
+        return $this->conRol(RolUsuario::Formador, $zona);
+    }
+
+    private function conRol(RolUsuario $rol, ?int $zona): static
+    {
+        return $this->state(['coordinacion_zona_id' => $zona])->afterCreating(fn (User $user) => $user->asignarRol($rol));
     }
 }
