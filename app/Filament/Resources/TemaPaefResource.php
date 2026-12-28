@@ -18,6 +18,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/** Temas del PAEF (nacional, estatal, acompañamiento, certificación) y la acción con que se cuentan (curso, reunión, visita). Solo Dirección. */
 class TemaPaefResource extends Resource
 {
     use SoloDireccion;

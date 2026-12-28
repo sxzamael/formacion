@@ -12,6 +12,9 @@ class ViewSeguimiento extends ViewRecord
 
     protected function getHeaderActions(): array
     {
-        return [SeguimientoResource::accionResponder(), EditAction::make()];
+        return [
+            ...SeguimientoResource::accionesFormato(),
+            SeguimientoResource::accionResponder(), EditAction::make(),
+        ];
     }
 }

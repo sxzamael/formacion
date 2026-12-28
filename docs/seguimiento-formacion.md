@@ -4,6 +4,8 @@ Sistema de la Dirección de Servicios Educativos del IEEA Morelos para comparar 
 
 Laravel 13 · Filament 5 · PHP 8.3 o superior.
 
+Manual de uso por módulo y reglas de negocio: [docs/manual](manual/README.md). Estructura del código: [docs/tecnico.md](tecnico.md).
+
 ## Integrar en este proyecto
 
 ```bash
@@ -57,7 +59,7 @@ php artisan figuras:sincronizar --revisar   # muestra qué columnas reconoce, si
 php artisan figuras:sincronizar
 ```
 
-Si alguna columna aparece como «no encontrada», agrega su nombre en `ALIAS`, en `app/Services/ImportadorFiguras.php`. Para la actualización diaria (5:40), agrega al cron: `* * * * * cd /ruta && php artisan schedule:run`.
+Si alguna columna aparece como «no encontrada», agrega su nombre en `ALIAS`, en `app/Services/ImportadorFiguras.php`. Para la actualización diaria (5:40) y la depuración de la bitácora (3:15), agrega al cron: `* * * * * cd /ruta && php artisan schedule:run`.
 
 ## Reglas que aplica
 
@@ -66,7 +68,7 @@ Si alguna columna aparece como «no encontrada», agrega su nombre en `ALIAS`, e
 | No repetir RAF | Llave `ClaveEvento` + `RfcParticipante`. Lo nuevo se agrega; lo que cambió en el RAF se actualiza y queda en el historial; un archivo más viejo no regresa datos (manda `fmodifica`). |
 | Qué cuenta | Evento cerrado (`Status` 2) y participante aprobado, según los criterios de integración 2026. |
 | Trimestre y mes | Fecha de término del evento. |
-| Zona | La que organizó el evento, con oficinas estatales aparte, como en el balance mensual. Se puede cambiar a la zona de la figura. |
+| Zona | La de la figura formada (`icveczParticipante`), no la que organizó el evento. Oficinas Estatales (zona 0) aparte. |
 | Tema | Por el nombre del evento, con reglas editables en Administración → Reglas de clasificación. |
 | Metas del PAEF | Celdas de cada tema y trimestre. Los totales del Excel solo se usan para avisar si no cuadran. |
 | Instituciones Aliadas | Roles 108 (ALFA - ASESOR EDUCATIVO) y 3 (ASESOR EDUCATIVO). Editable en Administración → Roles operativos. |

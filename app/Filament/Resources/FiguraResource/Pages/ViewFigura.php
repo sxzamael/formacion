@@ -7,6 +7,7 @@ use App\Filament\Resources\FiguraResource;
 use App\Filament\Resources\UserResource;
 use App\Models\Figura;
 use App\Models\User;
+use App\Services\CorreoFiguras;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -35,6 +36,12 @@ class ViewFigura extends ViewRecord
                     UserResource::guardar($data + ['name' => $record->nombre_completo, 'figura_id' => $record->id, 'coordinacion_zona_id' => $record->coordinacion_zona_id]);
                     Notification::make()->success()->title('Cuenta creada')->send();
                 }),
+            Action::make('correo')->label('Enviar correo')->icon(Heroicon::OutlinedEnvelope)->color('gray')
+                ->visible(fn (Figura $record) => $record->estaDisponible() && CorreoFiguras::tieneCorreo($record))
+                ->modalHeading(fn (Figura $record) => 'Correo a '.$record->nombre_completo)->modalDescription(fn (Figura $record) => "Se envía a {$record->email}. Si responde, la respuesta te llega a ti.")
+                ->schema(FiguraResource::camposCorreo())->modalSubmitActionLabel('Enviar')
+                ->action(fn (Figura $record, array $data) => FiguraResource::enviarCorreo([$record], $data)),
+            FiguraResource::accionEstatusOperativo(),
             EditAction::make()->label('Editar perfil'),
         ];
     }

@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RegistraBitacora;
 use Illuminate\Database\Eloquent\Model;
 
+/** Fecha clave del calendario de formación. */
 class FechaClave extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'fechas_clave';
 
     protected $guarded = [];

@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RegistraBitacora;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** Lo que el formador sabe de la figura y ningún sistema registra. */
 class Anotacion extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'anotaciones';
 
     public const TIPOS = [

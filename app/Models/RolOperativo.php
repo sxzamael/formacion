@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RegistraBitacora;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Rol del RAF (idRolParticipante) y el renglón del PAEF en que cuenta. */
 class RolOperativo extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'roles_operativos';
 
     protected $guarded = [];

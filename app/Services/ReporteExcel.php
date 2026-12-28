@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Apariencia;
+use App\Models\Bitacora;
 use App\Models\CoordinacionZona;
 use App\Models\Evento;
 use App\Models\Figura;
@@ -28,6 +30,8 @@ class ReporteExcel
         $libro = $this->generar($paef, $zona, $periodo);
         $nombre = 'Seguimiento '.($zona === null ? 'estatal' : Str::title(Str::ascii(CoordinacionZona::find($zona)?->nombre ?? 'zona'))).' '.now()->format('Y-m-d').'.xlsx';
 
+        Bitacora::registrar('descargo', "Descargó «{$nombre}»");
+
         return response()->streamDownload(fn () => (new Xlsx($libro))->save('php://output'), $nombre);
     }
 
@@ -41,11 +45,11 @@ class ReporteExcel
         $libro->removeSheetByIndex(0);
 
         $this->hoja($libro, 'Resumen', ['Concepto', 'Valor', 'Detalle'], [
-            ['Ámbito', $zona === null ? 'Estado de Morelos' : CoordinacionZona::find($zona)?->nombre, ''],
+            ['Ámbito', $zona === null ? Apariencia::ambitoEstatal() : CoordinacionZona::find($zona)?->nombre, ''],
             ['Ejercicio', $paef->ejercicio, Periodo::OPCIONES[$periodo] ?? 'Año completo'],
             ['Último evento cerrado en el RAF', $corte?->fecha_fin?->format('d/m/Y') ?? 'Sin reportes', ''],
             ['Cumplimiento del PAEF', $this->pct($i['paef_pct']), "{$i['real']} participaciones de {$i['meta']} programadas"],
-            ['Metas por tema y rol cumplidas', $i['cumplidas'], "de {$i['metas_celda']}; el excedente de un tema no compensa a otro"],
+            ['Casillas del PAEF cumplidas (tema × renglón con meta)', $i['cumplidas'], "de {$i['metas_celda']}; el excedente de una casilla no compensa a otra"],
             ['PVS de asesoría con formación', $this->pct($i['asesoria_pct']), "{$i['asesoria_formada']} de {$i['asesoria_total']} activas en el padrón"],
             ['Figuras activas sin formación', $i['sin_formacion'], "de {$i['activas']} en el padrón"],
         ], [36, 24, 62]);
@@ -76,9 +80,13 @@ class ReporteExcel
 
         $matriz = $this->control->matriz($figuras, $paef->ejercicio);
         $cursos = $this->control->cursos();
-        $this->hoja($libro, 'Control mensual', ['Zona', 'Nombre', 'RFC', ...$cursos->pluck('nombre_corto'), ...array_map(fn ($m) => ucfirst(mb_substr($m, 0, 3)), Periodo::MESES)],
-            $figuras->map(fn (Figura $f) => [$f->zona?->nombre, $f->nombre_completo, $f->rfc, ...$cursos->map(fn ($c) => ['raf' => 'RAF', 'constancia' => 'Falta en RAF'][$matriz[$f->rfc]['cursos'][$c->id] ?? ''] ?? ''),
-                ...array_map(fn ($m) => $matriz[$f->rfc]['meses'][$m] ?? 0, range(1, 12))])->all(), [18, 38, 16, ...array_fill(0, $cursos->count(), 12), ...array_fill(0, 12, 6)]);
+        // Cada mes: «cursos en línea / formaciones» acreditados en el RAF
+        $mesTexto = fn (array $mes): string => $mes['linea'] || $mes['formacion'] ? "{$mes['linea']} / {$mes['formacion']}" : '';
+        $this->hoja($libro, 'Control mensual', ['Zona', 'Nombre', 'RFC', 'Cursos en línea', 'Formaciones', ...$cursos->pluck('nombre_corto'), ...array_map(fn ($m) => ucfirst(mb_substr($m, 0, 3)).' (en línea / form.)', Periodo::MESES)],
+            $figuras->map(fn (Figura $f) => [$f->zona?->nombre, $f->nombre_completo, $f->rfc, $matriz[$f->rfc]['total_linea'], $matriz[$f->rfc]['total_formacion'],
+                ...$cursos->map(fn ($c) => ['raf' => 'RAF', 'constancia' => 'Falta en RAF'][$matriz[$f->rfc]['cursos'][$c->id] ?? ''] ?? ''),
+                ...array_map(fn ($m) => $mesTexto($matriz[$f->rfc]['meses'][$m] ?? ['linea' => 0, 'formacion' => 0]), range(1, 12))])->all(),
+            [18, 38, 16, 10, 12, ...array_fill(0, $cursos->count(), 12), ...array_fill(0, 12, 10)]);
 
         $this->hoja($libro, 'Formadores', ['Zona', 'Nombre', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic', 'Total'],
             $this->avance->formadores($paef->ejercicio, $zona)->map(fn ($f) => [$f['zona'], $f['nombre'], ...array_map(fn ($m) => $f['meses'][$m] ?? 0, range(1, 12)), $f['total']])->all(),

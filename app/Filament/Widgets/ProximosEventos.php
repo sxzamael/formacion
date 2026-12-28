@@ -9,9 +9,10 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget;
 
+/** Próximos eventos de la agenda de la zona. */
 class ProximosEventos extends TableWidget
 {
-    protected static ?int $sort = 5;
+    protected static ?int $sort = 7;
 
     protected int|string|array $columnSpan = 'full';
 

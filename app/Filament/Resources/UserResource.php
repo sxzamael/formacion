@@ -23,6 +23,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Validation\Rules\Password;
 use UnitEnum;
 
+/** Cuentas de usuario, su rol y su coordinación de zona. Solo Dirección. Una cuenta inactiva o sin rol no entra al panel. */
 class UserResource extends Resource
 {
     use SoloDireccion;

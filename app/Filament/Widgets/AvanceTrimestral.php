@@ -3,14 +3,16 @@
 namespace App\Filament\Widgets;
 
 use App\Filament\Concerns\WidgetDeAvance;
+use App\Models\Apariencia;
 use App\Services\Avance;
 use Filament\Widgets\ChartWidget;
 
+/** Gráfica de lo programado contra lo realizado por trimestre. */
 class AvanceTrimestral extends ChartWidget
 {
     use WidgetDeAvance;
 
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 2;
 
     protected ?string $heading = 'Programado y realizado por trimestre';
 
@@ -25,8 +27,8 @@ class AvanceTrimestral extends ChartWidget
         return [
             'labels' => ['Ene–mar', 'Abr–jun', 'Jul–sep', 'Oct–dic'],
             'datasets' => [
-                ['label' => 'Programado en el PAEF', 'data' => $d['meta'], 'backgroundColor' => '#cbb8a0', 'borderWidth' => 0, 'borderRadius' => 3],
-                ['label' => 'Realizado en el RAF', 'data' => $d['real'], 'backgroundColor' => '#8a1f44', 'borderWidth' => 0, 'borderRadius' => 3],
+                ['label' => 'Programado en el PAEF', 'data' => $d['meta'], 'backgroundColor' => Apariencia::colores()['acento'], 'borderWidth' => 0, 'borderRadius' => 3],
+                ['label' => 'Realizado en el RAF', 'data' => $d['real'], 'backgroundColor' => Apariencia::colores()['primario'], 'borderWidth' => 0, 'borderRadius' => 3],
             ],
         ];
     }

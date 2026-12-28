@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Bitacora;
 use App\Models\Curso;
 use App\Models\RafEvento;
 use App\Models\ReglaClasificacion;
@@ -17,20 +18,43 @@ class Clasificador
 
     public function temaPara(string $nombre, ?string $tipoEvento = null): ?int
     {
+        return $this->reglaPara($nombre, $tipoEvento)?->tema_paef_id;
+    }
+
+    /** La primera regla activa, por prioridad, que reconoce el nombre (y el tipo, si la regla lo pide). */
+    public function reglaPara(string $nombre, ?string $tipoEvento = null): ?ReglaClasificacion
+    {
         $this->reglas ??= ReglaClasificacion::where('activa', true)->orderBy('prioridad')->get();
         $nombre = Texto::normalizar($nombre);
-        $tipoEvento = Texto::normalizar($tipoEvento);
 
-        foreach ($this->reglas as $regla) {
-            if ($regla->tipo_evento && Texto::normalizar($regla->tipo_evento) !== $tipoEvento) {
-                continue;
-            }
-            if (@preg_match('/'.str_replace('/', '\/', $regla->patron).'/', $nombre) === 1) {
-                return $regla->tema_paef_id;
-            }
+        return $this->reglas->first(fn (ReglaClasificacion $regla): bool => self::coincide($regla->patron, $regla->tipo_evento, $nombre, $tipoEvento));
+    }
+
+    /** $nombre ya normalizado: mayúsculas, sin acentos y con la puntuación cambiada por espacios. */
+    public static function coincide(string $patron, ?string $tipoRegla, string $nombre, ?string $tipoEvento): bool
+    {
+        if ($tipoRegla && Texto::normalizar($tipoRegla) !== Texto::normalizar($tipoEvento)) {
+            return false;
         }
 
-        return null;
+        return @preg_match('/'.str_replace('/', '\/', $patron).'/', $nombre) === 1;
+    }
+
+    /**
+     * Nombres de eventos ya importados que reconocería un patrón, para ver el efecto de una regla antes de guardarla.
+     *
+     * @return array{total: int, ejemplos: list<string>}
+     */
+    public function coincidencias(string $patron, ?string $tipoRegla = null): array
+    {
+        if (trim($patron) === '' || @preg_match('/'.str_replace('/', '\/', $patron).'/', '') === false) {
+            return ['total' => 0, 'ejemplos' => []];
+        }
+        $nombres = RafEvento::query()->distinct()->get(['nombre', 'tipo_evento'])
+            ->filter(fn (RafEvento $e): bool => self::coincide($patron, $tipoRegla, Texto::normalizar($e->nombre), $e->tipo_evento))
+            ->pluck('nombre')->unique()->values();
+
+        return ['total' => $nombres->count(), 'ejemplos' => array_values($nombres->take(5)->map(fn (mixed $n): string => (string) $n)->all())];
     }
 
     /** Curso en línea específico, solo para los temas nacionales que se imparten como curso. */
@@ -46,7 +70,7 @@ class Clasificador
     {
         $this->reglas = $this->temasCurso = null;
         $cambios = 0;
-        RafEvento::query()->eachById(function (RafEvento $evento) use (&$cambios): void {
+        Bitacora::sinRegistro(fn () => RafEvento::query()->eachById(function (RafEvento $evento) use (&$cambios): void {
             if (! $evento->tema_manual) {
                 $evento->tema_paef_id = $this->temaPara($evento->nombre, $evento->tipo_evento);
             }
@@ -55,7 +79,8 @@ class Clasificador
                 $evento->save();
                 $cambios++;
             }
-        });
+        }));
+        Bitacora::registrar('edito', 'Volvió a aplicar las reglas de clasificación', cambios: ['eventos_cambiados' => $cambios]);
 
         return $cambios;
     }

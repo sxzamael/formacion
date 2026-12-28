@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\RolUsuario;
+use App\Models\Concerns\RegistraBitacora;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
@@ -46,7 +47,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable implements FilamentUser, MustVerifyEmail, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasRoles, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+    use HasFactory, HasRoles, Notifiable, PasskeyAuthenticatable, RegistraBitacora, TwoFactorAuthenticatable;
 
     /**
      * Get the attributes that should be cast.
@@ -96,6 +97,10 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail, Pas
     /** Cambia el rol de seguimiento sin tocar otros roles que tenga en Shield. */
     public function asignarRol(RolUsuario $rol): static
     {
+        $anterior = $this->rol;
+        if ($anterior !== $rol) {
+            Bitacora::registrar('permiso', "Usuario «{$this->name}»", $this, ['rol' => [$anterior?->value, $rol->value]]);
+        }
         foreach (RolUsuario::cases() as $otro) {
             if ($otro !== $rol && $this->hasRole($otro->value)) {
                 $this->removeRole($otro->value);

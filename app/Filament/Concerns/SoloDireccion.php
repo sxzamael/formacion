@@ -12,6 +12,7 @@ trait SoloDireccion
         return (bool) auth()->user()?->esDireccion();
     }
 
+    /** @param  array<string, mixed>  $parameters */
     public static function canAccess(array $parameters = []): bool
     {
         return self::esDireccion();

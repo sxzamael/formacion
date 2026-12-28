@@ -35,6 +35,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
+/** Agenda de eventos de formación: se programan aquí y se confirman al importar el RAF por su clave. Cada quien ve su zona y las Oficinas Estatales. */
 class EventoResource extends Resource
 {
     use SoloMayusculaInicial;

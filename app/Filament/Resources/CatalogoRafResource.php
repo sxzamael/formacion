@@ -20,6 +20,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/** Catálogo de eventos del RAF (nombre, etapa, tipo, modalidad, horas) para programar con los datos que pide el RAF. Solo Dirección. */
 class CatalogoRafResource extends Resource
 {
     use SoloDireccion;

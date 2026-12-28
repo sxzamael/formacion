@@ -2,9 +2,11 @@
 
 namespace App\Support;
 
+use App\Models\Bitacora;
 use Closure;
 use Filament\Forms\Components\FileUpload;
 use Filament\Notifications\Notification;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Throwable;
@@ -19,12 +21,19 @@ final class Carga
             ->maxSize(40960)->helperText('Excel (.xls o .xlsx), hasta 40 MB.');
     }
 
-    /** Ejecuta la importación y convierte los errores esperables en un aviso legible. */
+    /**
+     * Ejecuta la importación y convierte los errores esperables en un aviso legible.
+     * En la bitácora queda un solo renglón con el archivo y el resumen, no uno por registro.
+     */
     public static function procesar(array $datos, Closure $importar, bool $conservar = false): mixed
     {
         $ruta = $datos['archivo'];
         try {
-            return $importar(Storage::disk('local')->path($ruta), $datos['nombre_archivo'] ?? basename($ruta), $ruta);
+            $nombre = $datos['nombre_archivo'] ?? basename($ruta);
+            $resultado = Bitacora::sinRegistro(fn () => $importar(Storage::disk('local')->path($ruta), $nombre, $ruta));
+            Bitacora::registrar('importo', "Importó «{$nombre}»", $resultado instanceof Model ? $resultado : null, is_array($resultado) ? $resultado : null);
+
+            return $resultado;
         } catch (RuntimeException $e) {
             Notification::make()->danger()->title('No se importó el archivo')->body($e->getMessage())->persistent()->send();
             $conservar = false;

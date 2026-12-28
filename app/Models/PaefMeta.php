@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RegistraBitacora;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Meta estatal del Anexo 1 por tema, renglón y trimestre (trimestre 0 = meta anual sin calendarizar). */
 class PaefMeta extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'paef_metas';
 
     protected $guarded = [];

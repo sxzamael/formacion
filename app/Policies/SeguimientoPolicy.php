@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Seguimiento;
 use App\Models\User;
 
+/** Visitas y reuniones: Dirección todo; los demás, solo su zona. El formador modifica solo lo suyo; la coordinación, lo de su zona. */
 class SeguimientoPolicy
 {
     public function viewAny(User $u): bool

@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Concerns\SoloDireccion;
 use App\Filament\Concerns\SoloMayusculaInicial;
 use App\Filament\Resources\RafImportacionResource\Pages\ListImportaciones;
+use App\Filament\Resources\RafImportacionResource\Widgets\PendientesRaf;
 use App\Models\RafImportacion;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -14,6 +15,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/** Historial de reportes del RAF importados, con sus cambios y avisos, y el panel «Pendientes del RAF». Solo Dirección. */
 class RafImportacionResource extends Resource
 {
     use SoloDireccion;
@@ -42,6 +44,11 @@ class RafImportacionResource extends Resource
         ])->recordActions([Action::make('detalle')->label('Ver detalle')->icon(Heroicon::OutlinedEye)->modalHeading('Detalle de la importación')->modalSubmitAction(false)->modalCancelActionLabel('Cerrar')
             ->modalContent(fn (RafImportacion $record) => view('filament.partes.importacion', ['i' => $record, 'cambios' => $record->cambios()->with('registro')->limit(200)->get()]))])
             ->emptyStateHeading('Aún no hay reportes')->emptyStateDescription('Descarga el reporte de Excel del RAF e impórtalo aquí cada mes.');
+    }
+
+    public static function getWidgets(): array
+    {
+        return [PendientesRaf::class];
     }
 
     public static function getPages(): array

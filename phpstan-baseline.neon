@@ -31,12 +31,6 @@ parameters:
 			path: app/Filament/Pages/Agenda.php
 
 		-
-			message: '#^Method App\\Filament\\Pages\\Comparativo\:\:filtros\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Pages/Comparativo.php
-
-		-
 			message: '#^Unable to resolve the template type TKey in call to function collect$#'
 			identifier: argument.templateType
 			count: 1
@@ -49,22 +43,10 @@ parameters:
 			path: app/Filament/Pages/Comparativo.php
 
 		-
-			message: '#^Method App\\Filament\\Pages\\Control\:\:filtros\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Pages/Control.php
-
-		-
 			message: '#^Using nullsafe property access "\?\-\>ejercicio" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
 			path: app/Filament/Pages/Control.php
-
-		-
-			message: '#^Method App\\Filament\\Pages\\Formadores\:\:filtros\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Pages/Formadores.php
 
 		-
 			message: '#^Using nullsafe property access "\?\-\>ejercicio" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
@@ -83,12 +65,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: app/Filament/Pages/MetasPorZona.php
-
-		-
-			message: '#^Method App\\Filament\\Resources\\CatalogoRafResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Resources/CatalogoRafResource.php
 
 		-
 			message: '#^Access to an undefined property App\\Models\\CatalogoRaf\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\CatalogoRaf\>\:\:\$etapa\.$#'
@@ -205,12 +181,6 @@ parameters:
 			path: app/Filament/Resources/EventoResource/RelationManagers/ParticipantesRelationManager.php
 
 		-
-			message: '#^Method App\\Filament\\Resources\\FechaClaveResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Resources/FechaClaveResource.php
-
-		-
 			message: '#^Access to an undefined property App\\Models\\Figura\:\:\$cursos\.$#'
 			identifier: property.notFound
 			count: 1
@@ -295,18 +265,6 @@ parameters:
 			path: app/Filament/Resources/FiguraResource/RelationManagers/AnotacionesRelationManager.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:participaciones\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Filament/Resources/FiguraResource/RelationManagers/ConstanciasRelationManager.php
-
-		-
-			message: '#^Method App\\Filament\\Resources\\PaefResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Resources/PaefResource.php
-
-		-
 			message: '#^Using nullsafe property access "\?\-\>observaciones_importacion" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
@@ -319,28 +277,10 @@ parameters:
 			path: app/Filament/Resources/PaefResource/Pages/EditPaef.php
 
 		-
-			message: '#^Method App\\Filament\\Resources\\RafImportacionResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Resources/RafImportacionResource.php
-
-		-
 			message: '#^Parameter \#3 \$userId of method App\\Services\\ImportadorRaf\:\:importar\(\) expects int\|null, int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Filament/Resources/RafImportacionResource/Pages/ListImportaciones.php
-
-		-
-			message: '#^Method App\\Filament\\Resources\\ReglaClasificacionResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Resources/ReglaClasificacionResource.php
-
-		-
-			message: '#^Method App\\Filament\\Resources\\RolOperativoResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Resources/RolOperativoResource.php
 
 		-
 			message: '#^Parameter \#1 \$s of static method App\\Filament\\Resources\\SeguimientoResource\:\:anotarNecesidades\(\) expects App\\Models\\Seguimiento, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
@@ -353,18 +293,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: app/Filament/Resources/SeguimientoResource/Pages/EditSeguimiento.php
-
-		-
-			message: '#^Method App\\Filament\\Resources\\TemaPaefResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Resources/TemaPaefResource.php
-
-		-
-			message: '#^Method App\\Filament\\Resources\\UserResource\:\:canAccess\(\) has parameter \$parameters with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Filament/Resources/UserResource.php
 
 		-
 			message: '#^Using nullsafe property access "\?\-\>mes" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
@@ -727,12 +655,6 @@ parameters:
 			path: app/Models/RafRegistro.php
 
 		-
-			message: '#^Method App\\Models\\ReglaClasificacion\:\:tema\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/ReglaClasificacion.php
-
-		-
 			message: '#^Method App\\Models\\RolOperativo\:\:figuraPaef\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
 			identifier: missingType.generics
 			count: 1
@@ -743,36 +665,6 @@ parameters:
 			identifier: missingType.generics
 			count: 1
 			path: app/Models/Scopes/ZonaScope.php
-
-		-
-			message: '#^Method App\\Models\\Seguimiento\:\:evento\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/Seguimiento.php
-
-		-
-			message: '#^Method App\\Models\\Seguimiento\:\:figura\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/Seguimiento.php
-
-		-
-			message: '#^Method App\\Models\\Seguimiento\:\:formador\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/Seguimiento.php
-
-		-
-			message: '#^Method App\\Models\\Seguimiento\:\:temas\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany does not specify its types\: TRelatedModel, TDeclaringModel, TPivotModel, TAccessor \(2\-4 required\)$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/Seguimiento.php
-
-		-
-			message: '#^Method App\\Models\\Seguimiento\:\:zona\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/Seguimiento.php
 
 		-
 			message: '#^Method App\\Models\\TemaPaef\:\:opciones\(\) has parameter \$apartados with no value type specified in iterable type array\.$#'
@@ -789,24 +681,6 @@ parameters:
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$figuraPaef\.$#'
 			identifier: property.notFound
-			count: 1
-			path: app/Services/Avance.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nombre\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Services/Avance.php
-
-		-
-			message: '#^Method App\\Services\\Avance\:\:balance\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Services/Avance.php
-
-		-
-			message: '#^Method App\\Services\\Avance\:\:balance\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
-			identifier: missingType.generics
 			count: 1
 			path: app/Services/Avance.php
 
@@ -831,12 +705,6 @@ parameters:
 		-
 			message: '#^Method App\\Services\\Avance\:\:comparativo\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
 			identifier: missingType.generics
-			count: 1
-			path: app/Services/Avance.php
-
-		-
-			message: '#^Method App\\Services\\Avance\:\:formadores\(\) should return Illuminate\\Support\\Collection\<int, array\{nombre\: string, zona\: string\|null, meses\: array\<int, int\>, total\: int, usuario\: App\\Models\\User\|null\}\> but returns Illuminate\\Support\\Collection\<int, array\{rfc\: string, nombre\: string, zona_id\: int\|null, zona\: mixed, es_formador\: bool, meses\: array\<int\>, total\: int, usuario\: App\\Models\\User\|null\}\>\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Services/Avance.php
 
@@ -877,44 +745,8 @@ parameters:
 			path: app/Services/Avance.php
 
 		-
-			message: '#^Offset mixed does not exist on array\{\}\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: app/Services/Avance.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:sortBy\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Services/Avance.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int,mixed\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: argument.unresolvableType
-			count: 1
-			path: app/Services/Avance.php
-
-		-
 			message: '#^Parameter \#1 \$keyBy of method Illuminate\\Support\\Collection\<int,App\\Models\\User\>\:\:keyBy\(\) expects \(callable\(App\\Models\\User, int\)\: string\)\|list\<Closure\|string\>\|string, Closure\(mixed\)\: \(string\|null\) given\.$#'
 			identifier: argument.type
-			count: 1
-			path: app/Services/Avance.php
-
-		-
-			message: '#^Parameter \#2 \$callback of method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:when\(\) expects \(callable\(Illuminate\\Support\\Collection\<int, array\{rfc\: string, nombre\: string, zona_id\: int\|null, zona\: mixed, es_formador\: bool, meses\: array\<int\>, total\: int, usuario\: App\\Models\\User\|null\}\>, bool\)\: Illuminate\\Support\\Collection\<int, array\{rfc\: string, nombre\: string, zona_id\: int\|null, zona\: mixed, es_formador\: bool, meses\: array\<int\>, total\: int, usuario\: App\\Models\\User\|null\}\>\)\|null, Closure\(mixed\)\: Illuminate\\Support\\Collection\<int, array\{rfc\: string, nombre\: string, zona_id\: int\|null, zona\: mixed, es_formador\: bool, meses\: array\<int\>, total\: int, usuario\: App\\Models\\User\|null\}\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Services/Avance.php
-
-		-
-			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,array\<string, mixed\>\>\:\:values\(\) contains unresolvable type\.$#'
-			identifier: method.unresolvableReturnType
-			count: 1
-			path: app/Services/Avance.php
-
-		-
-			message: '#^Return type of call to method Illuminate\\Support\\Collection\<int,mixed\>\:\:map\(\) contains unresolvable type\.$#'
-			identifier: method.unresolvableReturnType
 			count: 1
 			path: app/Services/Avance.php
 
@@ -957,12 +789,6 @@ parameters:
 		-
 			message: '#^Method App\\Services\\ControlFiguras\:\:cursos\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
 			identifier: missingType.generics
-			count: 1
-			path: app/Services/ControlFiguras.php
-
-		-
-			message: '#^Method App\\Services\\ControlFiguras\:\:matriz\(\) should return array\<string, array\{cursos\: array\<int, string\>, meses\: array\<int, int\>\}\> but returns array\<array\{cursos\: array\{\}, meses\: array\{\}\}\|array\{cursos\: non\-empty\-array\<literal\-string&non\-falsy\-string\>, meses\?\: array\<int\<1, max\>\>\}\|array\{cursos\?\: array\<literal\-string&non\-falsy\-string\>, meses\: non\-empty\-array\<int\<1, max\>\>\}\>\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Services/ControlFiguras.php
 
@@ -1346,12 +1172,6 @@ parameters:
 
 		-
 			message: '#^Method App\\Services\\LectorExcel\:\:abrir\(\) has parameter \$hojas with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Services/LectorExcel.php
-
-		-
-			message: '#^Method App\\Services\\LectorExcel\:\:matriz\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: app/Services/LectorExcel.php

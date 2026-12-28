@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Bitacora;
 use App\Models\CoordinacionZona;
 use App\Models\Figura;
 use App\Models\FiguraPaef;
@@ -68,6 +69,7 @@ class DistribuidorMetas
                 DB::table('metas_zona')->insert($bloque);
             }
         });
+        Bitacora::registrar('edito', "Repartió entre las zonas las metas del PAEF {$paef->ejercicio}", $paef, ['metas_zona' => count($filas)]);
 
         return count($filas);
     }

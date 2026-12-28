@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\EstatusEvento;
+use App\Models\Concerns\RegistraBitacora;
 use App\Models\Scopes\ZonaScope;
 use App\Support\Texto;
 use Illuminate\Database\Eloquent\Builder;
@@ -9,9 +11,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
+/** Figura educativa del padrón (SASA, relación de PVS o alta manual). La llave es el RFC; su zona decide dónde cuentan sus participaciones. */
 class Figura extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'figuras';
 
     protected $guarded = [];
@@ -22,10 +28,25 @@ class Figura extends Model
 
     public const ESTATUS = ['sin' => 'Sin formación', 'parcial' => 'En proceso', 'completo' => 'Completo'];
 
+    /**
+     * Estatus que registra quien conoce a la figura (formador, coordinación de zona o DSE), aparte del de SASA.
+     * Sin valor, se toma lo que dice SASA.
+     */
+    public const ESTATUS_OPERATIVO = [
+        'activa' => 'Activa, confirmada',
+        'reuniones' => 'Solo asiste a reuniones',
+        'sin_actividad' => 'Sin actividad o no localizable',
+        'baja_por_tramitar' => 'Baja por tramitar en SASA',
+    ];
+
+    /** Con estos estatus ya no se le programa, invita ni propone, aunque SASA la tenga activa. */
+    public const NO_DISPONIBLE = ['sin_actividad', 'baja_por_tramitar'];
+
     protected $casts = [
         'coordinacion_zona_id' => 'integer', 'formador_id' => 'integer',
         'fecha_nacimiento' => 'date', 'fecha_registro' => 'date', 'fecha_rol' => 'date', 'fecha_situacion' => 'date',
-        'activa' => 'boolean', 'interes_replicar' => 'boolean', 'perfil_actualizado_at' => 'datetime',
+        'activa' => 'boolean', 'interes_replicar' => 'boolean', 'perfil_actualizado_at' => 'datetime', 'actualizado_sasa_at' => 'datetime', 'estatus_operativo_at' => 'datetime', 'estatus_operativo_por' => 'integer',
+        'educandos_circulo' => 'integer', 'hijos' => 'integer',
         'niveles_atiende' => 'array', 'equipamiento' => 'array', 'modalidad_preferida' => 'array',
         'dias_disponibles' => 'array', 'certificaciones' => 'array', 'datos_sasa' => 'encrypted:array',
     ];
@@ -42,6 +63,23 @@ class Figura extends Model
                 $f->nombre_completo = $partes;
             }
         });
+        static::updated(function (self $f): void {
+            if ($f->wasChanged('activa') && ! $f->activa) {
+                self::retirarDeEventosFuturos([$f->id]);
+            }
+        });
+    }
+
+    /**
+     * Quien causa baja sale de los eventos programados que todavía no ocurren; los pasados y el RAF quedan como historial.
+     *
+     * @param  array<int, int>  $ids  ids de las figuras; da igual el orden
+     */
+    public static function retirarDeEventosFuturos(array $ids): int
+    {
+        return DB::table('evento_figura')->whereIn('figura_id', $ids)
+            ->whereIn('evento_id', Evento::withoutGlobalScopes()->where('estatus', EstatusEvento::Programado)->whereDate('fecha_inicio', '>=', today())->select('id'))
+            ->delete();
     }
 
     public function zona(): BelongsTo
@@ -87,6 +125,56 @@ class Figura extends Model
     public function constancias(): HasMany
     {
         return $this->hasMany(Constancia::class);
+    }
+
+    /** @return HasMany<JornadaInscripcion, $this> */
+    public function inscripcionesJornada(): HasMany
+    {
+        return $this->hasMany(JornadaInscripcion::class);
+    }
+
+    /**
+     * Activas en SASA y sin un estatus operativo que diga lo contrario (baja por tramitar o sin actividad).
+     *
+     * @param  Builder<self>  $q
+     */
+    public function scopeDisponibles(Builder $q): void
+    {
+        self::soloDisponibles($q);
+    }
+
+    /**
+     * La misma condición de scopeDisponibles para una consulta que no se sabe de figuras (como la de un relation manager).
+     *
+     * @param  Builder<covariant Model>  $q
+     */
+    public static function soloDisponibles(Builder $q): void
+    {
+        $q->where('figuras.activa', true)->where(fn (Builder $q) => $q->whereNull('figuras.estatus_operativo')->orWhereNotIn('figuras.estatus_operativo', self::NO_DISPONIBLE));
+    }
+
+    public function estaDisponible(): bool
+    {
+        return $this->activa && ! in_array($this->estatus_operativo, self::NO_DISPONIBLE, true);
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function estatusOperativoPor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'estatus_operativo_por');
+    }
+
+    /**
+     * Figuras que se pueden invitar hoy: disponibles y, en los roles que trae el padrón de SASA, confirmadas en él.
+     * Quien solo aparece en el RAF (origen «raf») puede haber dejado de colaborar, así que no se propone
+     * mientras su rol sí venga en SASA; el personal y los roles que SASA no reporta siguen saliendo.
+     *
+     * @param  Builder<self>  $q
+     */
+    public function scopeVigentes(Builder $q): void
+    {
+        $q->disponibles()->where(fn (Builder $q) => $q->where('figuras.origen', '<>', 'raf')
+            ->orWhereNotIn('figuras.rol_operativo_id', fn ($roles) => $roles->select('rol_operativo_id')->from('figuras')->where('origen', 'sasa')->whereNotNull('rol_operativo_id')));
     }
 
     /** Participaciones acreditadas del ejercicio por tipo de acción: curso, reunión, visita y presencial. */

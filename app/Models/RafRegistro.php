@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Participación de una persona en un evento del RAF. Cuenta para las metas si está vigente, el evento cerró y la persona aprobó. */
 class RafRegistro extends Model
 {
     protected $table = 'raf_registros';

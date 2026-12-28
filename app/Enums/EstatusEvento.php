@@ -5,6 +5,7 @@ namespace App\Enums;
 use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasLabel;
 
+/** Ciclo de un evento de la agenda: se programa, se realiza, se captura en el RAF y se confirma al importar el reporte (o se cancela). */
 enum EstatusEvento: string implements HasColor, HasLabel
 {
     case Programado = 'programado';

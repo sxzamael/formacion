@@ -20,6 +20,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use UnitEnum;
 
+/** Programa Anual Estatal de Formación por ejercicio: se carga del Anexo 1 y de ahí salen todas las metas. Solo Dirección. */
 class PaefResource extends Resource
 {
     use SoloDireccion;

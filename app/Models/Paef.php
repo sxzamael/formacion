@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RegistraBitacora;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** Programa Anual Estatal de Formación de un ejercicio. Solo uno está vigente a la vez. */
 class Paef extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'paefs';
 
     protected $guarded = [];

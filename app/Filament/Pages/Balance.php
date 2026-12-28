@@ -31,8 +31,6 @@ class Balance extends Page
     #[Url]
     public string $mes = '';
 
-    public string $criterio = Avance::ORGANIZA;
-
     public function mount(): void
     {
         if (! isset(Periodo::MESES[(int) $this->mes])) {
@@ -44,7 +42,7 @@ class Balance extends Page
     protected function getHeaderActions(): array
     {
         return [Action::make('presentar')->label('Presentar')->icon(Heroicon::OutlinedPlay)->openUrlInNewTab()
-            ->visible(fn () => Paef::vigente() !== null)->url(fn () => route('filament.admin.presentar-balance', ['mes' => $this->mes, 'criterio' => $this->criterio]))];
+            ->visible(fn () => Paef::vigente() !== null)->url(fn () => route('filament.admin.presentar-balance', ['mes' => $this->mes]))];
     }
 
     protected function getViewData(): array
@@ -52,7 +50,10 @@ class Balance extends Page
         $paef = Paef::vigente();
         $mes = isset(Periodo::MESES[(int) $this->mes]) ? (int) $this->mes : (int) now()->month;
 
-        return ['paef' => $paef, 'meses' => Periodo::MESES, 'nMes' => $mes, 'apartados' => TemaPaef::APARTADOS, 'miZona' => auth()->user()->coordinacion_zona_id,
-            'b' => $paef ? app(Avance::class)->balance($paef, $mes, $this->criterio === Avance::FIGURA ? Avance::FIGURA : Avance::ORGANIZA) : null];
+        $yo = auth()->user();
+        $b = $paef ? app(Avance::class)->balance($paef, $mes) : null;
+
+        return ['paef' => $paef, 'meses' => Periodo::MESES, 'nMes' => $mes, 'apartados' => TemaPaef::APARTADOS, 'miZona' => $yo->coordinacion_zona_id,
+            'b' => $b && ! $yo->esDireccion() ? Avance::balanceDeZona($b, $yo->coordinacion_zona_id ?? -1) : $b];
     }
 }

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Balance de {{ $meses[$mes] }} {{ $paef->ejercicio }}</title>
 <style>
-:root{--g:#8a1f44;--t:#2b2426;--s:#6b5f62;--l:#e4dcd6}
+:root{--g:{{ \App\Models\Apariencia::colores()['primario'] }};--a:{{ \App\Models\Apariencia::colores()['acento'] }};--t:#292524;--s:#6b665e;--l:#e7e3da}
 *{box-sizing:border-box}html{scroll-snap-type:y mandatory;scroll-behavior:smooth}body{margin:0;font-family:"Noto Sans","Segoe UI",system-ui,sans-serif;color:var(--t);background:#fff}
 section{min-height:100vh;scroll-snap-align:start;padding:4vh 4vw 5rem;display:flex;flex-direction:column;border-bottom:1px solid var(--l)}
 h1{font-size:clamp(2rem,5vw,4rem);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h2{font-size:clamp(1.4rem,2.6vw,2.2rem);margin:0 0 .3em;color:var(--g);text-wrap:balance}
 .sub{color:var(--s);font-size:clamp(.95rem,1.4vw,1.2rem);margin:0 0 2.5vh;max-width:70ch}
-.portada{background:var(--g);color:#fff;justify-content:center}.portada p{font-size:clamp(1.1rem,2vw,1.6rem);margin:1rem 0 0;color:#f6dfe7}
+.portada{background:var(--g);color:#fff;justify-content:center}.portada p{font-size:clamp(1.1rem,2vw,1.6rem);margin:1rem 0 0;color:var(--a)}
 table{width:100%;border-collapse:collapse;font-size:clamp(.85rem,1.4vw,1.35rem);font-variant-numeric:tabular-nums}th,td{padding:.42em .6em;border-bottom:1px solid var(--l);text-align:left}
 table.densa{font-size:clamp(.75rem,1.15vw,1.05rem)}table.densa td{padding-block:.32em}thead th{font-size:.8em;color:var(--s);vertical-align:bottom}.sf-num{text-align:right}td.sf-num{white-space:nowrap}.sf-de{color:var(--s)}small{display:none}.sf-cod{color:var(--s);font-size:.85em}.sf-grupo{display:none}
 .sf-ok{color:#047857}.sf-cerca{background:#fff6df}.sf-falta{background:#fde8e8}.sf-falta strong{color:#b91c1c}.sf-suma th,.sf-suma td{border-top:2px solid var(--t);font-weight:600}
@@ -18,10 +18,10 @@ ol.guia .n{text-align:right;white-space:nowrap}ol.guia .n strong{font-size:1.25e
 @media(max-width:700px){.tabla{overflow-x:auto}ol.guia li{grid-template-columns:1fr}ol.guia .n{text-align:left}}
 </style></head><body>
 @php($pct = fn ($v) => $v === null ? '—' : rtrim(rtrim(number_format($v, 1), '0'), '.').' %')
-<section class="portada"><h1>Reunión de balance de {{ $siguiente->translatedFormat('F \d\e Y') }}</h1><p>Resultados de {{ $meses[$mes] }} y programación del mes</p><p>Instituto Estatal de Educación para Adultos de Morelos<br>Dirección de Servicios Educativos</p></section>
+<section class="portada"><h1>Reunión de balance de {{ $siguiente->translatedFormat('F \d\e Y') }}</h1><p>Resultados de {{ $meses[$mes] }} y programación del mes</p><p>{{ \App\Models\Apariencia::identidad()['institucion'] }}<br>Dirección de Servicios Educativos</p></section>
 <section><h2>Panorama del estado</h2><p class="sub">Acumulado de enero a {{ $meses[$mes] }} de {{ $paef->ejercicio }}, contra las metas del PAEF.</p>
     <div class="cifras">
-        <div><b>{{ $ind['cumplidas'] }} de {{ $ind['metas_celda'] }}</b><span>metas por tema y rol cumplidas</span></div>
+        <div><b>{{ $ind['cumplidas'] }} de {{ $ind['metas_celda'] }}</b><span>casillas del PAEF cumplidas (tema × renglón)</span></div>
         <div><b>{{ number_format($ind['real']) }}</b><span>participaciones, de {{ number_format($ind['meta']) }} programadas</span></div>
         <div><b>{{ $pct($ind['asesoria_pct']) }}</b><span>de las PVS de asesoría tiene formación ({{ $ind['asesoria_formada'] }} de {{ $ind['asesoria_total'] }})</span></div>
         <div><b>{{ $ind['sin_formacion'] }}</b><span>figuras activas aún sin ningún curso o taller</span></div>
@@ -29,7 +29,7 @@ ol.guia .n{text-align:right;white-space:nowrap}ol.guia .n strong{font-size:1.25e
 </section>
 @foreach (['nacional', 'estatal', 'acompanamiento'] as $ap)
     @if ($b['temas']->where('apartado', $ap)->isNotEmpty())
-        <section><h2>{{ $apartados[$ap] }}: {{ $b['trimestre'] }}.º trimestre</h2><p class="sub">Logrado hasta {{ $meses[$mes] }} / meta del trimestre. En rojo, menos de 70 % de la meta.</p>
+        <section><h2>{{ $apartados[$ap] }}: {{ $b['trimestre'] }}.º trimestre</h2><p class="sub">Logrado hasta {{ $meses[$mes] }} / meta del trimestre con el rezago acumulado. En rojo, menos de 70 % de la meta.</p>
             <div class="tabla">@include('filament.partes.balance-tabla', ['grupos' => [$ap], 'miZona' => null])</div></section>
     @endif
 @endforeach

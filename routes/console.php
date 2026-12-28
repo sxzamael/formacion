@@ -2,6 +2,7 @@
 
 use App\Enums\RolUsuario;
 use App\Filament\Resources\UserResource;
+use App\Models\Bitacora;
 use App\Models\User;
 use App\Services\Clasificador;
 use App\Services\ImportadorFiguras;
@@ -71,6 +72,13 @@ Artisan::command('figuras:sincronizar {--conexion=sasa} {--tabla=} {--revisar : 
     }
     $this->info(json_encode($s->sincronizar($this->option('conexion'), $tabla)));
 })->purpose('Actualiza el padrón directo desde la tabla de figuras de SASA en SQL Server');
+
+Schedule::command('model:prune', ['--model' => [Bitacora::class]])->dailyAt('03:15');
+
+// Los correos a figuras se envían en cola: si el servidor no tiene un «queue:work» permanente, el cron los despacha cada minuto
+if (config('sefe.cola_por_cron')) {
+    Schedule::command('queue:work', ['--stop-when-empty', '--tries=3', '--max-time=50'])->everyMinute()->withoutOverlapping()->runInBackground();
+}
 
 if (config('sefe.sasa_habilitado')) {
     Schedule::command('figuras:sincronizar')->dailyAt('05:40');

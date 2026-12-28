@@ -12,11 +12,6 @@
                             @foreach ($apartados as $k => $v)<option value="{{ $k }}">{{ $v }}</option>@endforeach
                         </x-filament::input.select></x-filament::input.wrapper>
                     </label>
-                    <label>Contar por zona
-                        <x-filament::input.wrapper><x-filament::input.select wire:model.live="criterio">
-                            <option value="organiza">Que organizó el evento</option><option value="figura">De la figura formada</option>
-                        </x-filament::input.select></x-filament::input.wrapper>
-                    </label>
                     <label class="sf-check"><x-filament::input.checkbox wire:model.live="soloFaltantes" /> Solo temas con faltantes</label>
                 </div>
             </div>

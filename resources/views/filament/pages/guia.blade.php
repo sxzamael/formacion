@@ -18,11 +18,14 @@
     @if ($corte && $corte->trimestre < $nTrim)
         <x-filament::section compact><p class="sf-nota" style="margin:0">El RAF cargado llega al {{ $corte->fecha_fin->translatedFormat('j \d\e F') }}. Lo que ya se hizo en este trimestre no aparece hasta importar el siguiente reporte.</p></x-filament::section>
     @endif
-    <x-filament::section :heading="$zonaNombre" description="Temas ordenados por las participaciones que faltan, ya descontado lo que está en la agenda.">
+    <x-filament::section :heading="$zonaNombre" description="Temas ordenados por las participaciones que faltan, ya descontado lo que está en la agenda. Solo se proponen figuras activas a hoy en el padrón.">
+        <div class="sf-leyenda">@foreach (\App\Models\TemaPaef::APARTADOS as $clave => $apartado)<span><span class="sf-tema-cod sf-ap-{{ $clave }}">{{ $apartado }}</span></span>@endforeach</div>
         @forelse (array_filter($filas, fn ($f) => $f['pendiente'] > 0) as $f)
-            <article class="sf-guia" wire:key="g-{{ $f['tema']->id }}">
+            @php([$prefijo, $titulo] = str_contains($f['tema']->nombre, ':') ? array_map('trim', explode(':', $f['tema']->nombre, 2)) : [null, $f['tema']->nombre])
+            <article class="sf-guia sf-ap-{{ $f['tema']->apartado }}" wire:key="g-{{ $f['tema']->id }}">
                 <div class="sf-guia-cab">
-                    <h3><span class="sf-cod">{{ $f['tema']->codigo }}</span> {{ $f['tema']->nombre }}</h3>
+                    <h3><span class="sf-tema-cod sf-ap-{{ $f['tema']->apartado }}" title="{{ \App\Models\TemaPaef::APARTADOS[$f['tema']->apartado] ?? '' }}">{{ $f['tema']->codigo }}</span>
+                        @if ($prefijo)<span class="sf-tema-prefijo">{{ $prefijo }}:</span>@endif <span class="sf-tema-nombre">{{ $titulo }}</span></h3>
                     <x-filament::button tag="a" size="sm" :href="$urlEvento($f['tema']->id)">Programar</x-filament::button>
                 </div>
                 <p><strong>{{ $f['pendiente'] === 1 ? 'Falta 1 participación' : 'Faltan '.$f['pendiente'].' participaciones' }}.</strong> Van {{ $f['real'] }} de {{ $f['meta'] }}{{ $f['programado'] ? ', y hay '.$f['programado'].' lugares ya agendados' : '' }}.
@@ -30,7 +33,8 @@
                 <p class="sf-nota">Roles por cubrir: {{ $f['roles'] }}.{{ $f['nacional'] ? ' Cuenta a tu personal formado en eventos de cualquier zona.' : '' }}</p>
                 @if ($f['candidatos']->isNotEmpty())
                     <details><summary>{{ $f['candidatos']->count() }} figuras por invitar{{ $f['prioritarios'] ? ', '.$f['prioritarios'].' con objetivo, necesidad o interés anotado' : '' }}</summary>
-                        <ul class="sf-lista">@foreach ($f['candidatos']->take(40) as $c)<li>{{ $c['nombre'] }}@if ($c['marca']) <span class="sf-marca">{{ ['objetivo' => 'objetivo', 'necesidad' => 'lo necesita', 'interes' => 'lo pidió'][$c['marca']] }}</span>@endif</li>@endforeach</ul>
+                        <p class="sf-por-rol">@foreach ($f['por_rol'] as $rol => $n)<span class="sf-rol">{{ $rol }} <strong>{{ $n }}</strong></span>@endforeach</p>
+                        <ul class="sf-lista">@foreach ($f['candidatos']->take(40) as $c)<li>{{ $c['nombre'] }} <span class="sf-rol">{{ $c['rol'] }}</span>@if ($c['marca']) <span class="sf-marca">{{ ['objetivo' => 'objetivo', 'necesidad' => 'lo necesita', 'interes' => 'lo pidió'][$c['marca']] }}</span>@endif</li>@endforeach</ul>
                         @if ($f['candidatos']->count() > 40)<p class="sf-nota">Se muestran 40. Al crear el evento podrás sugerir participantes de la lista completa.</p>@endif
                     </details>
                 @else

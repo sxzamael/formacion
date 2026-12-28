@@ -13,7 +13,7 @@ class EditSeguimiento extends EditRecord
 
     protected function getHeaderActions(): array
     {
-        return [DeleteAction::make()];
+        return [...SeguimientoResource::accionesFormato(), DeleteAction::make()];
     }
 
     protected function mutateFormDataBeforeSave(array $data): array

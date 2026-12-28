@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RegistraBitacora;
 use Illuminate\Database\Eloquent\Model;
 
+/** Tema del PAEF: apartado (nacional, estatal, acompañamiento, certificación) y acción con que se cuenta. */
 class TemaPaef extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'temas_paef';
 
     protected $guarded = [];

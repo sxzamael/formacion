@@ -13,6 +13,7 @@ use Filament\Support\Icons\Heroicon;
 use Livewire\Attributes\Url;
 use UnitEnum;
 
+/** «Qué programar»: temas ordenados por las participaciones que faltan (ya descontado lo agendado), con las figuras que conviene invitar. */
 class GuiaProgramacion extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMap;

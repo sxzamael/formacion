@@ -6,6 +6,7 @@ use App\Models\Paef;
 use App\Support\Periodo;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 
+/** Zona y periodo de los widgets del tablero, tomados de los filtros de la página. Fuera de la Dirección, la zona siempre es la del usuario. */
 trait WidgetDeAvance
 {
     use InteractsWithPageFilters;

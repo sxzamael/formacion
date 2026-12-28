@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Figura;
 use App\Models\User;
 
+/** Padrón: Dirección todo; los demás, solo figuras de su zona. Solo la Dirección borra, y solo si la figura no tiene participaciones. */
 class FiguraPolicy
 {
     public function viewAny(User $u): bool

@@ -15,9 +15,12 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
+/** Roles del RAF (idRolParticipante) y el renglón del PAEF en que cuenta cada uno. Solo Dirección. */
 class RolOperativoResource extends Resource
 {
     use SoloDireccion;
@@ -53,6 +56,8 @@ class RolOperativoResource extends Resource
             TextColumn::make('id_rol')->label('Clave')->sortable(),
             TextColumn::make('nombre')->searchable()->wrap(),
             TextColumn::make('figuraPaef.nombre')->label('Cuenta en el PAEF como')->placeholder('No cuenta: falta asignar')->wrap(),
+        ])->filters([
+            Filter::make('sin_renglon')->label('Sin renglón del PAEF')->toggle()->query(fn (Builder $query) => $query->whereNull('figura_paef_id')),
         ])->recordActions([EditAction::make()]);
     }
 

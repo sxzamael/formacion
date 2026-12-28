@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RegistraBitacora;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/** Evento del catálogo del RAF. */
 class CatalogoRaf extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'catalogo_raf';
 
     protected $guarded = [];

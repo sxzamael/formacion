@@ -28,16 +28,30 @@ class ImportadorFiguras
 
     /** campo => encabezados equivalentes en SASA, sin importar mayúsculas ni guiones */
     private const ALIAS = [
-        'rfc' => ['RFC', 'CRFC', 'RFE', 'CRFE'], 'id_figura_sasa' => ['IDFIGURA', 'ICVEFIGURA', 'IDFIGURAOPERATIVA'], 'curp' => ['CURP', 'CCURP'],
+        'rfc' => ['RFC', 'CRFC', 'RFE', 'CRFE'], 'id_figura_sasa' => ['IDFIGURA', 'ICVEFIGURA', 'IDFIGURAOPERATIVA', 'IDFIGOP'], 'curp' => ['CURP', 'CCURP'],
         'paterno' => ['PATERNO', 'CPATERNO', 'APELLIDOPATERNO'], 'materno' => ['MATERNO', 'CMATERNO', 'APELLIDOMATERNO'], 'nombre' => ['NOMBRE', 'CNOMBRE', 'NOMBRES'],
         'nombre_completo' => ['NOMBRECOMPLETO', 'CNOMBRECOMPLETO'], 'sexo' => ['SEXO', 'CSEXO'], 'fecha_nacimiento' => ['FNACIMIENTO', 'FECHANACIMIENTO'],
-        'escolaridad' => ['ESCOLARIDAD', 'CDESESCOLARIDAD'], 'telefono' => ['TELEFONO', 'CTELEFONO', 'CELULAR'], 'email' => ['EMAILPERSONAL', 'EMAIL', 'CORREO', 'CEMAIL'],
+        'escolaridad' => ['ESCOLARIDAD', 'CDESESCOLARIDAD', 'CDESANTESCOLARES'], 'telefono' => ['TELEFONO', 'CTELEFONO', 'CELULAR'], 'email' => ['EMAILPERSONAL', 'EMAIL', 'CORREO', 'CEMAIL'],
         'municipio' => ['MUNICIPIO', 'CDESMUNICIPIO'], 'localidad' => ['LOCALIDAD', 'CDESLOCALIDAD'], 'zona' => ['CZ', 'ICVECZ', 'CDESCZ'],
         'rol' => ['ICVEROLFO', 'IDROL', 'ROL'], 'nombre_rol' => ['DESCROL', 'CDESROLFO', 'NOMBREFIGURA', 'ROL'], 'fecha_registro' => ['FREGISTRO', 'FECHAREGISTRO', 'FALTA'],
-        'fecha_rol' => ['FROL', 'FECHAROL'], 'subproyecto' => ['SUBPROYECTO', 'CDESSUBPROYECTO'], 'dependencia' => ['DESCDEPENDENCIA', 'DEPENDENCIA'],
+        'fecha_rol' => ['FROL', 'FECHAROL'], 'subproyecto' => ['SUBPROYECTO', 'CDESSUBPROYECTO', 'CIDENSUBPRO'], 'dependencia' => ['DESCDEPENDENCIA', 'DEPENDENCIA', 'CIDENDEPEN'],
         'situacion' => ['DESCSITUACION', 'STATUS', 'ESTATUS', 'SITUACION', 'CDESSITUACION'], 'fecha_situacion' => ['FSITUACION', 'FECHASITUACION'],
-        'tipo_vinculacion' => ['TIPOVINCULACION'], 'folio' => ['FOLIO', 'CFOLIO'], 'convocatoria' => ['COLUMNA1', 'CONVOCATORIA'],
+        'tipo_vinculacion' => ['TIPOVINCULACION', 'CDESVINCULA'], 'folio' => ['FOLIO', 'CFOLIO'], 'convocatoria' => ['COLUMNA1', 'CONVOCATORIA'],
+        'domicilio' => ['DOMICILIO'], 'calle' => ['CALLE', 'CDOMICILIO'], 'numero' => ['NEXTERIOR', 'CNUMEXT'], 'colonia' => ['COLONIA', 'CCOLONIA'],
+        'codigo_postal' => ['CP', 'ICODPOSTAL', 'CODIGOPOSTAL'], 'microregion' => ['CDESMREGION', 'MICROREGION', 'MICRORREGION'], 'unidad_operativa' => ['CDESUO', 'UNIDADOPERATIVA'],
+        'circulo_estudio' => ['ICVECE', 'CIRCULODEESTUDIO', 'CIRCULO'], 'situacion_circulo' => ['CDESSITUACIONCE'], 'educandos_circulo' => ['INUMEDUCE'],
+        'motivo_situacion' => ['CDESMSITUACION', 'MOTIVOSITUACION'], 'hijos' => ['NHIJOS', 'INUMHIJOS'],
     ];
+
+    /**
+     * Campos descriptivos: si la columna trae la clave numérica del catálogo de SASA (escolaridad 24, vinculación 3…)
+     * se busca el siguiente alias, y si no hay descripción se deja vacío en lugar de guardar un número sin significado.
+     */
+    private const SOLO_TEXTO = ['escolaridad', 'municipio', 'localidad', 'nombre_rol', 'subproyecto', 'dependencia', 'situacion', 'tipo_vinculacion',
+        'domicilio', 'calle', 'colonia', 'microregion', 'unidad_operativa', 'situacion_circulo', 'motivo_situacion'];
+
+    /** Las exportaciones de SASA traen título y renglones en blanco arriba de los encabezados. */
+    private const RENGLONES_ANTES_DE_ENCABEZADOS = 10;
 
     private array $zonas = [];
 
@@ -60,9 +74,12 @@ class ImportadorFiguras
                 $extras[] = ['constancias', $datos];
             } elseif (collect($enc)->contains(fn ($e) => str_contains($e, 'CURSOTEGUSTARIATOMAR'))) {
                 $extras[] = ['encuesta', $datos];
-            } elseif (array_intersect($enc, self::ALIAS['rfc']) && array_intersect($enc, self::ALIAS['zona'])) {
-                foreach (array_slice($datos, 1) as $d) {
-                    $filas[] = $this->conAlias($enc, $d, in_array('PATERNO', $enc, true) ? 'sasa' : 'relacion', $hoja->getTitle());
+            } elseif (($renglon = $this->renglonDeEncabezados($datos)) !== null) {
+                $enc = array_map(fn ($c) => $this->clave(is_scalar($c) ? (string) $c : ''), $datos[$renglon]);
+                // SASA separa los apellidos; la relación de PVS trae el nombre completo en una sola columna
+                $origen = array_intersect($enc, self::ALIAS['paterno']) ? 'sasa' : 'relacion';
+                foreach (array_slice($datos, $renglon + 1) as $d) {
+                    $filas[] = $this->conAlias($enc, $d, $origen, $hoja->getTitle());
                 }
             } elseif (Texto::rfcValido(Texto::rfc($datos[0][3] ?? ''))) { // hoja CONVOCATORIA, sin encabezados
                 foreach ($datos as $d) {
@@ -108,6 +125,31 @@ class ImportadorFiguras
         return $salida;
     }
 
+    /**
+     * Primer renglón con columna de RFC y de zona entre los primeros de la hoja.
+     *
+     * @param  list<array<int, mixed>>  $datos
+     */
+    private function renglonDeEncabezados(array $datos): ?int
+    {
+        foreach (array_slice($datos, 0, self::RENGLONES_ANTES_DE_ENCABEZADOS) as $i => $fila) {
+            $enc = array_map(fn ($c) => $this->clave(is_scalar($c) ? (string) $c : ''), $fila);
+            if (array_intersect($enc, self::ALIAS['rfc']) && array_intersect($enc, self::ALIAS['zona'])) {
+                return $i;
+            }
+        }
+
+        return null;
+    }
+
+    /** Vacío, o el texto NULL con el que SQL Server exporta las celdas sin dato. */
+    private function valor(mixed $celda): ?string
+    {
+        $v = Texto::limpiar($celda);
+
+        return $v === null || strtoupper($v) === 'NULL' ? null : $v;
+    }
+
     private function clave(string $encabezado): string
     {
         return str_replace(' ', '', Texto::normalizar($encabezado));
@@ -115,14 +157,16 @@ class ImportadorFiguras
 
     private function conAlias(array $enc, array $d, string $origen, string $hoja): array
     {
-        $fila = ['origen' => $origen];
+        $fila = ['origen' => $origen, 'hoja' => $hoja];
         foreach (self::ALIAS as $campo => $alias) {
             foreach ($alias as $a) {
                 $k = array_search($a, $enc, true);
-                if ($k !== false && Texto::limpiar($d[$k] ?? null) !== null && ! ($campo === 'rol' && ! is_numeric(Texto::limpiar($d[$k])))) {
-                    $fila[$campo] = $d[$k];
-                    break;
+                $v = $k === false ? null : $this->valor($d[$k] ?? null);
+                if ($v === null || ($campo === 'rol' && ! is_numeric($v)) || (in_array($campo, self::SOLO_TEXTO, true) && is_numeric($v))) {
+                    continue;
                 }
+                $fila[$campo] = $d[$k];
+                break;
             }
         }
         if ($origen === 'relacion') {
@@ -131,7 +175,7 @@ class ImportadorFiguras
             unset($fila['nombre']);
             $fila['convocatoria'] ??= $hoja;
         } else {
-            $fila['datos_sasa'] = collect($enc)->mapWithKeys(fn ($e, $i) => [$e => Texto::limpiar($d[$i] ?? null)])->filter(fn ($v) => $v !== null)->all();
+            $fila['datos_sasa'] = collect($enc)->mapWithKeys(fn ($e, $i) => [$e => $this->valor($d[$i] ?? null)])->filter(fn ($v) => $v !== null)->all();
         }
 
         return $fila;
@@ -144,21 +188,34 @@ class ImportadorFiguras
         $this->rolesPorNombre = RolOperativo::orderByDesc('id')->get()->mapWithKeys(fn ($r) => [Texto::normalizar($r->nombre) => $r->id])->all();
         $cuenta = ['nuevas' => 0, 'actualizadas' => 0, 'omitidas' => 0, 'repetidas' => 0, 'bajas' => 0];
 
-        // Una persona puede venir varias veces: gana la activa y, entre iguales, la del rol más reciente
-        $porRfc = [];
+        // Una persona puede venir varias veces (en la misma hoja o en varias, como el volcado de SASA y el de Acreditación):
+        // gana la activa y, entre iguales, la del rol más reciente; lo que falte en la ganadora se completa con las demás.
+        $porRfc = $hojas = [];
+        $peso = fn ($d) => [(int) ($d['activa'] ?? true), (string) ($d['fecha_rol'] ?? '')];
+        $conDato = fn (array $d): array => array_filter($d, fn ($v) => $v !== null);
         foreach ($filas as $f) {
             $datos = $this->preparar($f);
             if (! Texto::rfcValido($datos['rfc'])) {
-                $cuenta['omitidas'] += array_filter(array_diff_key($f, ['origen' => 1, 'convocatoria' => 1, 'datos_sasa' => 1])) ? 1 : 0;
+                $cuenta['omitidas'] += array_filter(array_diff_key($f, ['origen' => 1, 'hoja' => 1, 'convocatoria' => 1, 'datos_sasa' => 1])) ? 1 : 0;
 
                 continue;
             }
             $previo = $porRfc[$datos['rfc']] ?? null;
-            $cuenta['repetidas'] += $previo ? 1 : 0;
-            $peso = fn ($d) => [(int) ($d['activa'] ?? true), (string) ($d['fecha_rol'] ?? '')];
-            if (! $previo || $peso($datos) >= $peso($previo)) {
+            $hoja = (string) ($f['hoja'] ?? '');
+            $cuenta['repetidas'] += $previo && in_array($hoja, $hojas[$datos['rfc']] ?? [], true) ? 1 : 0;
+            $hojas[$datos['rfc']][] = $hoja;
+            if (! $previo) {
                 $porRfc[$datos['rfc']] = $datos;
+
+                continue;
             }
+            [$gana, $pierde] = $peso($datos) >= $peso($previo) ? [$datos, $previo] : [$previo, $datos];
+            $combinado = array_replace(array_fill_keys(array_keys($gana), null), $conDato($pierde), $conDato($gana));
+            if (isset($gana['datos_sasa']) || isset($pierde['datos_sasa'])) {
+                $combinado['datos_sasa'] = array_replace($pierde['datos_sasa'] ?? [], $gana['datos_sasa'] ?? []);
+            }
+            $combinado['origen'] = in_array('sasa', [$gana['origen'], $pierde['origen']], true) ? 'sasa' : $gana['origen'];
+            $porRfc[$datos['rfc']] = $combinado;
         }
 
         DB::transaction(function () use ($porRfc, &$cuenta): void {
@@ -180,7 +237,15 @@ class ImportadorFiguras
                         unset($datos['datos_sasa']); // el cifrado cambia en cada guardado aunque el dato sea igual
                     }
                     $figura->fill(array_filter($datos, fn ($v) => $v !== null)); // un vacío no borra lo que ya hay
+                    if ($eraActiva && ! $figura->activa && $figura->estatus_operativo === 'baja_por_tramitar') {
+                        // La baja que anotó la zona ya quedó en SASA: el pendiente se cierra solo
+                        $figura->fill(['estatus_operativo' => null, 'estatus_operativo_nota' => 'SASA registró la baja ('.now()->format('d/m/Y').').', 'estatus_operativo_at' => now()]);
+                        $cuenta['bajas_tramitadas'] = ($cuenta['bajas_tramitadas'] ?? 0) + 1;
+                    }
                     if ($figura->isDirty()) {
+                        if ($datos['origen'] === 'sasa') {
+                            $figura->actualizado_sasa_at = now();
+                        }
                         $cuenta[$figura->exists ? 'actualizadas' : 'nuevas']++;
                         $figura->save();
                     }
@@ -209,6 +274,10 @@ class ImportadorFiguras
             'fecha_registro' => $d('fecha_registro'), 'fecha_rol' => $d('fecha_rol'), 'subproyecto' => $t('subproyecto'), 'dependencia' => $t('dependencia', 200),
             'situacion' => $situacion, 'fecha_situacion' => $d('fecha_situacion'), 'tipo_vinculacion' => $t('tipo_vinculacion', 80), 'folio' => $t('folio', 40),
             'convocatoria' => ($c = $t('convocatoria', 50)) ? mb_convert_case($c, MB_CASE_TITLE) : null,
+            'domicilio' => $t('domicilio', 250) ?? (($calle = trim(implode(' ', array_filter([$t('calle', 200), $t('numero', 40)])))) === '' ? null : $calle),
+            'colonia' => $t('colonia', 160), 'codigo_postal' => $t('codigo_postal', 10), 'microregion' => $t('microregion'), 'unidad_operativa' => $t('unidad_operativa', 160),
+            'circulo_estudio' => $t('circulo_estudio', 40), 'situacion_circulo' => $t('situacion_circulo', 80), 'educandos_circulo' => Texto::entero($f['educandos_circulo'] ?? null),
+            'motivo_situacion' => $t('motivo_situacion', 160), 'hijos' => ($h = Texto::entero($f['hijos'] ?? null)) === null ? null : min(255, max(0, $h)),
             // Sin columna de estatus no se concluye nada: una relación vieja no debe reactivar a quien ya es baja
             'activa' => $situacion === null ? null : ! preg_match('/INACTIV|BAJA|SUSPEND|CANCEL/', Texto::normalizar($situacion)), 'origen' => $f['origen'], 'datos_sasa' => $f['datos_sasa'] ?? null,
         ];

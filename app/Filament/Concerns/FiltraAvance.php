@@ -2,6 +2,7 @@
 
 namespace App\Filament\Concerns;
 
+use App\Models\Apariencia;
 use App\Models\CoordinacionZona;
 use App\Models\Paef;
 use App\Support\Periodo;
@@ -35,9 +36,10 @@ trait FiltraAvance
 
     protected function zonaNombre(): string
     {
-        return $this->zonaId() === null ? 'Estado de Morelos' : (CoordinacionZona::find($this->zonaId())?->nombre ?? 'Sin zona asignada');
+        return $this->zonaId() === null ? Apariencia::ambitoEstatal() : (CoordinacionZona::find($this->zonaId())?->nombre ?? 'Sin zona asignada');
     }
 
+    /** @return array<string, mixed> */
     protected function filtros(): array
     {
         return ['zonas' => auth()->user()->esDireccion() ? CoordinacionZona::opciones() : [], 'periodos' => Periodo::OPCIONES, 'zonaNombre' => $this->zonaNombre()];

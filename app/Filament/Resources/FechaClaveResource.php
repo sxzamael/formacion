@@ -19,6 +19,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
+/** Fechas clave del año (cierres del RAF, jornadas, reuniones) que se muestran en la presentación del balance. Solo Dirección. */
 class FechaClaveResource extends Resource
 {
     use SoloDireccion;

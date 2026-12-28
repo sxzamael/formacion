@@ -5,6 +5,7 @@ namespace App\Enums;
 use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasLabel;
 
+/** Roles de usuario. Dirección (y super_admin) ve todo el estado; coordinación y formador, solo su coordinación de zona. */
 enum RolUsuario: string implements HasColor, HasLabel
 {
     case Direccion = 'direccion';

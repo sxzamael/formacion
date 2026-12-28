@@ -6,11 +6,12 @@ use App\Filament\Concerns\WidgetDeAvance;
 use App\Services\Avance;
 use Filament\Widgets\Widget;
 
+/** Casillas tema × renglón del PAEF con más participaciones pendientes en el periodo elegido. */
 class Rezagos extends Widget
 {
     use WidgetDeAvance;
 
-    protected static ?int $sort = 2;
+    protected static ?int $sort = 5;
 
     protected string $view = 'filament.widgets.rezagos';
 

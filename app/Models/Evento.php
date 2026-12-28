@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\EstatusEvento;
+use App\Models\Concerns\RegistraBitacora;
 use App\Models\Scopes\ZonaScope;
 use App\Support\Texto;
 use Illuminate\Database\Eloquent\Model;
@@ -10,8 +11,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
 
+/** Evento programado en la agenda. Se confirma con el RAF por su clave de evento. */
 class Evento extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'eventos';
 
     protected $guarded = [];

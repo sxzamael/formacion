@@ -9,14 +9,9 @@
                         @foreach ($meses as $n => $m)<option value="{{ $n }}">{{ ucfirst($m) }} {{ $paef->ejercicio }}</option>@endforeach
                     </x-filament::input.select></x-filament::input.wrapper>
                 </label>
-                <label>Contar por zona
-                    <x-filament::input.wrapper><x-filament::input.select wire:model.live="criterio">
-                        <option value="organiza">Que organizó el evento</option><option value="figura">De la figura formada</option>
-                    </x-filament::input.select></x-filament::input.wrapper>
-                </label>
             </div>
         </x-filament::section>
-        <x-filament::section :heading="'Metas del '.$b['trimestre'].'.º trimestre y resultados de '.$meses[$nMes]" description="Acumulado del trimestre contra la meta. En segundo renglón, lo logrado en el mes.">
+        <x-filament::section :heading="'Metas del '.$b['trimestre'].'.º trimestre y resultados de '.$meses[$nMes]" description="Logrado en el trimestre contra su meta, que ya suma lo que faltó en trimestres anteriores (o resta lo que se adelantó). Debajo, lo logrado en el mes y lo que toca lograr en él para cerrar el trimestre.">
             @include('filament.partes.balance-tabla', ['grupos' => array_keys($apartados)])
         </x-filament::section>
     @endif

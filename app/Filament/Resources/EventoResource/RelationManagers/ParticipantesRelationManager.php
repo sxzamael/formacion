@@ -39,7 +39,9 @@ class ParticipantesRelationManager extends RelationManager
         return $table->recordTitleAttribute('nombre_completo')->modelLabel('participante')->pluralModelLabel('participantes')
             ->modifyQueryUsing(fn (Builder $query) => $query->with('rolOperativo.figuraPaef', 'zona'))
             ->columns([
-                TextColumn::make('nombre_completo')->label('Nombre')->searchable()->sortable()->description(fn (Figura $record) => $record->rfc),
+                TextColumn::make('nombre_completo')->label('Nombre')->searchable()->sortable()
+                    ->description(fn (Figura $record) => $record->rfc.($record->activa ? '' : ' · Inactiva: ya no se programa, se conserva como historial'))
+                    ->color(fn (Figura $record) => $record->activa ? null : 'danger'),
                 TextColumn::make('rolOperativo.figuraPaef.nombre')->label('Rol')->wrap(),
                 TextColumn::make('zona.nombre')->label('Zona'),
                 TextColumn::make('telefono')->label('Teléfono')->placeholder('—'),
@@ -59,7 +61,7 @@ class ParticipantesRelationManager extends RelationManager
                         $this->getOwnerRecord()->figuras()->syncWithoutDetaching($ids);
                         Notification::make()->{$ids ? 'success' : 'warning'}()->title($ids ? count($ids).' participantes agregados' : 'No hay figuras que cumplan esas condiciones')->send();
                     }),
-                AttachAction::make()->label('Agregar uno por uno')->color('gray')->multiple()->recordSelectSearchColumns(['nombre_completo', 'rfc'])->recordSelectOptionsQuery(fn (Builder $query) => $query->where('figuras.activa', true)),
+                AttachAction::make()->label('Agregar uno por uno')->color('gray')->multiple()->recordSelectSearchColumns(['nombre_completo', 'rfc'])->recordSelectOptionsQuery(fn (Builder $query) => Figura::soloDisponibles($query)),
             ])
             ->recordActions([DetachAction::make()->label('Quitar')])
             ->toolbarActions([

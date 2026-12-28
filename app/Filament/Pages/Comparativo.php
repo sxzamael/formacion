@@ -15,6 +15,7 @@ use Illuminate\Contracts\Support\Htmlable;
 use Livewire\Attributes\Url;
 use UnitEnum;
 
+/** Matriz tema × renglón del PAEF con lo realizado contra la meta. Cuentan los eventos cerrados en el RAF con participante aprobado, en la zona de la figura. */
 class Comparativo extends Page
 {
     use FiltraAvance;
@@ -33,8 +34,6 @@ class Comparativo extends Page
     public string $apartado = '';
 
     public bool $soloFaltantes = false;
-
-    public string $criterio = Avance::ORGANIZA;
 
     public static function getNavigationLabel(): string
     {
@@ -57,7 +56,7 @@ class Comparativo extends Page
     protected function getViewData(): array
     {
         $paef = $this->paef();
-        $datos = $paef ? app(Avance::class)->comparativo($paef, $this->zonaId(), Periodo::trimestres($this->periodo), $this->apartado ?: null, $this->criterio === Avance::FIGURA ? Avance::FIGURA : Avance::ORGANIZA) : null;
+        $datos = $paef ? app(Avance::class)->comparativo($paef, $this->zonaId(), Periodo::trimestres($this->periodo), $this->apartado ?: null) : null;
         if ($datos) {
             // Solo columnas de roles con meta o participación en lo que se está viendo
             $datos['figuras'] = $datos['figuras']->filter(fn ($f) => collect($datos['celdas'])->contains(fn ($c) => $c[$f->id]['meta'] + $c[$f->id]['real'] > 0));

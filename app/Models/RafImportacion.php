@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** Un reporte del RAF importado: archivo, quién lo cargó y cuántos registros agregó o cambió. */
 class RafImportacion extends Model
 {
     protected $table = 'raf_importaciones';

@@ -17,6 +17,7 @@ use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Facades\DB;
 use UnitEnum;
 
+/** Reparto de las metas estatales del PAEF entre coordinaciones. Se reparte en automático por figuras activas de cada rol y se ajusta a mano. Solo Dirección. */
 class MetasPorZona extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedAdjustmentsHorizontal;

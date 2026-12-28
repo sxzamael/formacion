@@ -20,6 +20,7 @@ use App\Filament\Resources\FiguraResource\Pages\ListFiguras;
 use App\Filament\Resources\FiguraResource\Pages\ViewFigura;
 use App\Filament\Resources\FiguraResource\RelationManagers\AnotacionesRelationManager;
 use App\Filament\Resources\PaefResource\Pages\ListPaefs;
+use App\Filament\Resources\RafEventoResource\Pages\ListRafEventos;
 use App\Filament\Resources\RafImportacionResource\Pages\ListImportaciones;
 use App\Filament\Resources\SeguimientoResource\Pages\CreateSeguimiento;
 use App\Filament\Resources\UserResource\Pages\AdministrarUser;
@@ -30,6 +31,7 @@ use App\Models\Figura;
 use App\Models\FiguraPaef;
 use App\Models\MetaZona;
 use App\Models\Paef;
+use App\Models\RafEvento;
 use App\Models\RafRegistro;
 use App\Models\RolOperativo;
 use App\Models\Seguimiento;
@@ -39,6 +41,7 @@ use App\Services\DistribuidorMetas;
 use App\Services\ImportadorRaf;
 use App\Services\ReporteExcel;
 use Filament\Actions\Testing\TestAction;
+use Filament\Forms\Components\Repeater;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Livewire;
@@ -86,8 +89,8 @@ class AccesoTest extends FormacionTestCase
         $e = $this->evento();
         $s = Seguimiento::create(['tipo' => 'visita', 'coordinacion_zona_id' => 1, 'formador_id' => $this->formador->id, 'figura_id' => $this->mia->id, 'fecha' => '2026-02-01', 'observacion' => ['espacio' => 'parcial'], 'dificultades' => 'x']);
         $comunes = ['/', '/balance', '/balance/presentar', '/metas-y-avance', '/que-programar', '/agenda', '/control', '/formadores', '/figuras', '/figuras/nueva', "/figuras/{$this->mia->id}", "/figuras/{$this->mia->id}/perfil", '/eventos', '/eventos/nuevo',
-            "/eventos/{$e->id}", "/eventos/{$e->id}/editar", "/eventos/{$e->id}/lista-asistencia", '/seguimiento', '/seguimiento/nuevo', "/seguimiento/{$s->id}", "/seguimiento/{$s->id}/editar", '/eventos-raf'];
-        $solo = ['/metas-por-zona', '/paef', '/paef/'.Paef::first()->id, '/reportes-raf', '/usuarios', '/roles', '/temas', '/reglas', '/catalogo-raf', '/fechas-clave'];
+            "/eventos/{$e->id}", "/eventos/{$e->id}/editar", "/eventos/{$e->id}/lista-asistencia", '/seguimiento', '/seguimiento/nuevo', "/seguimiento/{$s->id}", "/seguimiento/{$s->id}/editar", '/eventos-raf', '/figuras-con-formacion', '/figuras-sin-participacion', '/visitas-por-atender'];
+        $solo = ['/metas-por-zona', '/paef', '/paef/'.Paef::first()->id, '/reportes-raf', '/usuarios', '/roles', '/temas', '/reglas', '/catalogo-raf', '/fechas-clave', '/zonas', '/renglones-paef', '/cursos', '/jornadas', '/jornadas/nueva', '/apariencia', '/bitacora', '/reporte-de-avances'];
         foreach ([$this->direccion, $this->coordinador, $this->formador] as $u) {
             $this->flushSession();
             $this->actingAs($u);
@@ -104,6 +107,22 @@ class AccesoTest extends FormacionTestCase
         $this->actingAs(User::factory()->formador()->create(['activo' => false]))->get('/admin')->assertForbidden();
         $this->flushSession();
         $this->actingAs(User::factory()->create())->get('/admin')->assertForbidden(); // registrarse no da acceso
+    }
+
+    public function test_coordinacion_ve_solo_su_zona_en_balance_presentacion_y_eventos_raf(): void
+    {
+        $propio = RafEvento::where('clave', 'CZ-17-01-001-26')->firstOrFail();
+        $ajeno = RafEvento::where('clave', 'CZ-17-02-001-26')->firstOrFail();
+
+        $this->actingAs($this->coordinador);
+        Livewire::test(Balance::class)->assertViewHas('b', fn (array $b) => array_keys($b['zonas']) === [1] && $b['con_total'] === false);
+        $this->get('/admin/balance/presentar')->assertOk()->assertViewHas('b', fn (array $b) => array_keys($b['zonas']) === [1]);
+        Livewire::test(ListRafEventos::class)->assertCanSeeTableRecords([$propio])->assertCanNotSeeTableRecords([$ajeno]);
+
+        $this->flushSession();
+        $this->actingAs($this->direccion);
+        Livewire::test(Balance::class)->assertViewHas('b', fn (array $b) => count($b['zonas']) > 1 && ($b['con_total'] ?? true));
+        Livewire::test(ListRafEventos::class)->assertCanSeeTableRecords([$propio, $ajeno]);
     }
 
     public function test_nadie_ve_figuras_de_otra_zona(): void
@@ -187,10 +206,49 @@ class AccesoTest extends FormacionTestCase
     public function test_visita_anota_la_necesidad_en_la_figura(): void
     {
         $this->actingAs($this->formador);
-        Livewire::test(CreateSeguimiento::class)->fillForm(['tipo' => 'visita', 'fecha' => now()->format('Y-m-d'), 'figura_id' => $this->mia->id, 'dificultades' => 'Fracciones', 'temas' => [TemaPaef::where('codigo', 'E01')->value('id')], 'observacion' => ['planeacion' => 'no']])
+        $e01 = TemaPaef::where('codigo', 'E01')->value('id');
+        Repeater::fake();
+        Livewire::test(CreateSeguimiento::class)->fillForm(['tipo' => 'visita', 'fecha' => now()->format('Y-m-d'), 'figura_id' => $this->mia->id, 'municipio' => 'TEMIXCO', 'horario' => 'Lunes y miércoles 17 a 19 h',
+            'educandos' => 6, 'educandos_primaria' => 4, 'dificultades' => 'Fracciones', 'observacion' => ['items' => ['plan_sesion' => 'no'], 'notas' => ['plan_sesion' => 'Sin plan escrito'], 'valoracion' => ['individual' => 2]],
+            'necesidades' => [['tema_paef_id' => $e01, 'descripcion' => 'Operaciones con fracciones', 'justificacion' => 'Dudas de los educandos de primaria']]])
             ->call('create')->assertHasNoFormErrors();
-        $this->assertDatabaseHas('anotaciones', ['figura_id' => $this->mia->id, 'tipo' => 'necesidad']);
-        $this->assertSame(1, Seguimiento::first()->coordinacion_zona_id);
+        $visita = Seguimiento::sole();
+        $this->assertSame([1, 'TEMIXCO', 4, 'no', 2, [$e01]], [$visita->coordinacion_zona_id, $visita->municipio, $visita->educandos_primaria, $visita->observacion['items']['plan_sesion'], (int) $visita->observacion['valoracion']['individual'], $visita->temas()->pluck('temas_paef.id')->all()]);
+        $this->assertDatabaseHas('anotaciones', ['figura_id' => $this->mia->id, 'tipo' => 'necesidad', 'tema_paef_id' => $e01]);
+        $this->get(route('filament.admin.guia-observacion', $visita))->assertOk()->assertSeeInOrder(['Guía de observación', 'TEMIXCO', 'Sin plan escrito', 'Orienta de manera general', 'Operaciones con fracciones', 'Persona formadora/Técnica Docente']);
+        $this->get(route('filament.admin.guia-observacion'))->assertOk()->assertSee('Espacio suficientemente amplio');
+        $this->get("/admin/seguimiento/{$visita->id}")->assertOk()->assertSee('Dudas de los educandos de primaria');
+    }
+
+    public function test_la_visita_registra_quienes_mas_participaron_y_sale_en_el_formato_para_pdf_y_word(): void
+    {
+        $this->actingAs($this->formador);
+        Repeater::fake();
+        Livewire::test(CreateSeguimiento::class)->fillForm(['tipo' => 'visita', 'fecha' => now()->format('Y-m-d'), 'figura_id' => $this->mia->id, 'acuerdos' => 'Planear la sesión por escrito',
+            'participantes' => [['tipo' => 'coordinador_zona', 'nombre' => 'LUISA PÉREZ', 'cargo' => ''], ['tipo' => 'dse', 'nombre' => 'JORGE RÍOS', 'cargo' => 'Jefatura de Departamento']]])
+            ->call('create')->assertHasNoFormErrors();
+        $visita = Seguimiento::sole();
+
+        $this->get("/admin/seguimiento/{$visita->id}")->assertOk()->assertSee('JORGE RÍOS — Personal de la DSE, Jefatura de Departamento');
+        $this->get(route('filament.admin.seguimiento-documento', $visita))->assertOk()->assertSee('Imprimir o guardar PDF')
+            ->assertSeeInOrder(['Guía de observación', 'Planear la sesión por escrito', 'Personas que participaron', 'LUISA PÉREZ', 'Coordinador(a) de zona',
+                'Persona Asesora', 'Persona formadora/Técnica Docente', 'Coordinador(a) de zona', 'Personal de la DSE · Jefatura de Departamento', 'JORGE RÍOS']);
+
+        $word = $this->get(route('filament.admin.seguimiento-documento', ['seguimiento' => $visita, 'word' => 1]));
+        $word->assertDownload('Visita de seguimiento '.now()->format('Y-m-d').' '.$this->mia->fresh()?->nombre_completo.'.doc');
+        $this->assertStringContainsString('JORGE RÍOS', $word->streamedContent());
+        $this->assertStringNotContainsString('Imprimir o guardar PDF', $word->streamedContent());
+    }
+
+    public function test_la_reunion_sale_con_su_registro_y_otra_zona_no_puede_abrirlo(): void
+    {
+        $reunion = Seguimiento::create(['tipo' => 'balance', 'fecha' => '2026-11-20', 'coordinacion_zona_id' => 1, 'formador_id' => $this->formador->id, 'lugar' => 'Plaza Centro',
+            'asistentes' => 14, 'acuerdos' => 'Cerrar los eventos pendientes en el RAF', 'estatus' => 'pendiente',
+            'participantes' => [['tipo' => 'tecnico_docente', 'nombre' => 'MARTA LUNA', 'cargo' => '']]]);
+
+        $this->actingAs($this->coordinador)->get(route('filament.admin.seguimiento-documento', $reunion))->assertOk()
+            ->assertSeeInOrder(['Reunión de balance educativo', 'Plaza Centro', '14', 'Cerrar los eventos pendientes en el RAF', 'Pendientes', 'MARTA LUNA', 'Realizó', $this->formador->name, 'Técnico(a) docente']);
+        $this->actingAs(User::factory()->coordinador(2)->create())->get(route('filament.admin.seguimiento-documento', $reunion))->assertNotFound();
     }
 
     public function test_direccion_importa_desde_la_pantalla(): void
@@ -219,16 +277,37 @@ class AccesoTest extends FormacionTestCase
         $this->assertSame($this->mia->id, User::where('email', 'ana@example.com')->value('figura_id'));
     }
 
+    public function test_que_programar_propone_solo_figuras_vigentes_con_su_rol_abreviado(): void
+    {
+        $asesoria = RolOperativo::where('id_rol', 155)->value('id');
+        $base = ['paterno' => 'P', 'coordinacion_zona_id' => 1, 'activa' => true, 'rol_operativo_id' => $asesoria];
+        Figura::create($base + ['rfc' => 'BBBB800101BB2', 'nombre' => 'BEA', 'origen' => 'sasa']);
+        Figura::create($base + ['rfc' => 'DDDD800101DD4', 'nombre' => 'DORA', 'origen' => 'raf']);
+        Figura::create(['rfc' => 'EEEE800101EE5', 'nombre' => 'EVA', 'origen' => 'sasa', 'activa' => false] + $base);
+        $otroRol = RolOperativo::where('id_rol', '<>', 155)->value('id');
+        $soloRaf = Figura::create(['rfc' => 'FFFF800101FF6', 'nombre' => 'FER', 'paterno' => 'P', 'coordinacion_zona_id' => 1, 'activa' => true, 'origen' => 'raf', 'rol_operativo_id' => $otroRol]);
+        $this->actingAs($this->formador);
+
+        Livewire::withQueryParams(['trimestre' => '4'])->test(GuiaProgramacion::class)
+            ->assertSee('1 figuras por invitar')->assertSeeInOrder(['P BEA', 'Asesoría HH'])
+            ->assertDontSee('P DORA')->assertDontSee('P EVA')
+            ->assertSeeHtml('sf-ap-estatal');
+        $this->assertTrue(Figura::withoutGlobalScopes()->vigentes()->whereKey($soloRaf->id)->exists(), 'Un rol que SASA no reporta sigue saliendo aunque la figura solo venga del RAF.');
+    }
+
     public function test_balance_guia_agenda_y_reporte(): void
     {
         $this->evento(['cupo' => 4]);
         $this->actingAs($this->formador);
         Livewire::withQueryParams(['trimestre' => '4'])->test(GuiaProgramacion::class)->assertSee('Falta 1 participación')->assertSee('4 lugares ya agendados');
-        Livewire::test(Balance::class)->assertSee('TICCAD')->set('criterio', 'figura')->assertOk();
+        Livewire::test(Balance::class)->assertOk()->assertSee('TICCAD');
         Livewire::withQueryParams(['mes' => '2026-11'])->test(Agenda::class)->assertSee('E07')->call('mover', 1)->assertSet('mes', '2026-12');
         Livewire::test(Comparativo::class)->set('soloFaltantes', true)->callAction('reporte')->assertFileDownloaded();
         $libro = app(ReporteExcel::class)->generar(Paef::first(), 1, 'a4');
         $this->assertSame(['Resumen', 'Metas y avance', 'Figuras', 'Sin formación', 'Control mensual', 'Formadores', 'Agenda'], $libro->getSheetNames());
+        $control = $libro->getSheetByName('Control mensual')->toArray();
+        $this->assertSame(['Cursos en línea', 'Formaciones'], [$control[0][3], $control[0][4]]);
+        $this->assertSame(['ANA', '0', '1', '0 / 1'], [mb_substr((string) $control[1][1], -3), $control[1][3], $control[1][4], $control[1][array_search('Feb (en línea / form.)', $control[0], true)]]);
         $this->assertStringNotContainsString('CARLA', json_encode($libro->getSheetByName('Figuras')->toArray()));
     }
 }

@@ -16,6 +16,7 @@ use Filament\Support\Icons\Heroicon;
 use Livewire\Attributes\Url;
 use UnitEnum;
 
+/** Calendario del mes: eventos programados en el sistema y, en su día de término, lo reportado en el RAF que no se programó aquí. */
 class Agenda extends Page
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCalendarDays;

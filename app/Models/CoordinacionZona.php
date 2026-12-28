@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\RegistraBitacora;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** Coordinación de zona. La 0 son las Oficinas Estatales. */
 class CoordinacionZona extends Model
 {
+    use RegistraBitacora;
+
     protected $table = 'coordinaciones_zona';
 
     protected $guarded = [];

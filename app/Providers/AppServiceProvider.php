@@ -2,11 +2,16 @@
 
 namespace App\Providers;
 
+use App\Models\Bitacora;
 use BezhanSalleh\FilamentShield\Facades\FilamentShield;
 use Carbon\CarbonImmutable;
 use Filament\Tables\Table;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Auth\Events\Logout;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -28,6 +33,19 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureAuthorization();
         $this->configureSeguimiento();
+        $this->configureBitacora();
+    }
+
+    /**
+     * Entradas, salidas e intentos fallidos van a la bitácora; los cambios a registros los anota el trait RegistraBitacora.
+     */
+    protected function configureBitacora(): void
+    {
+        Event::listen(Login::class, fn (Login $e) => Bitacora::registrar('entro', 'Entró al sistema', usuario: (int) $e->user->getAuthIdentifier()));
+        // El guard aún tiene al usuario cuando avisa la salida; si no había sesión no hay nada que anotar
+        Event::listen(Logout::class, fn () => auth()->check() && Bitacora::registrar('salio', 'Salió del sistema'));
+        Event::listen(Failed::class, fn (Failed $e) => Bitacora::registrar('fallo', 'Intento de entrada fallido con «'.mb_substr((string) ($e->credentials['email'] ?? ''), 0, 120).'»',
+            usuario: $e->user ? (int) $e->user->getAuthIdentifier() : null));
     }
 
     /**

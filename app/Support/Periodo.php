@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\Paef;
 use App\Services\Avance;
 
+/** Periodos de consulta (año, trimestres, acumulados) y nombres de los meses. */
 final class Periodo
 {
     public const OPCIONES = [

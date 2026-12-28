@@ -9,6 +9,7 @@ use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
 use UnitEnum;
 
+/** Actividad de formadores: eventos impartidos y cerrados en el RAF por mes. Quien apoya la formación debe tener al menos uno cada mes. */
 class Formadores extends Page
 {
     use FiltraAvance;

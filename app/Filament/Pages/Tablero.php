@@ -11,6 +11,7 @@ use Filament\Pages\Dashboard\Concerns\HasFiltersForm;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
+/** Tablero ejecutivo: indicadores, gráficas de avance y problemáticas. Los filtros de zona y periodo aplican a todos los widgets. */
 class Tablero extends Dashboard
 {
     use HasFiltersForm;
@@ -22,7 +23,7 @@ class Tablero extends Dashboard
     public function filtersForm(Schema $schema): Schema
     {
         return $schema->components([Section::make()->columns(2)->columnSpanFull()->compact()->schema([
-            Select::make('zona')->label('Coordinación de zona')->options(CoordinacionZona::opciones(false))->placeholder('Todo el estado')
+            Select::make('zona')->label('Coordinación de zona')->options(CoordinacionZona::opciones())->placeholder('Todo el estado')
                 ->visible(auth()->user()->esDireccion()),
             Select::make('periodo')->label('Periodo')->options(Periodo::OPCIONES)->selectablePlaceholder(false)->default(Periodo::porDefecto(Paef::vigente())),
         ])]);

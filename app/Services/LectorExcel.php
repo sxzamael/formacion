@@ -10,6 +10,7 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use RuntimeException;
 use Throwable;
 
+/** Abre libros de Excel grandes con un límite de renglones y solo las hojas necesarias, para no agotar la memoria. */
 class LectorExcel
 {
     /** @param  int|null  $maxFilas  ignora renglones posteriores (hay libros con un millón de renglones vacíos) */
@@ -51,7 +52,11 @@ class LectorExcel
         }
     }
 
-    /** Valores de la hoja usando el último resultado guardado de cada fórmula, sin recalcular (hay libros con vínculos rotos). */
+    /**
+     * Valores de la hoja usando el último resultado guardado de cada fórmula, sin recalcular (hay libros con vínculos rotos).
+     *
+     * @return list<array<int, mixed>> un renglón por fila, con una celda por columna desde la 0
+     */
     public static function matriz(Worksheet $hoja): array
     {
         $ancho = Coordinate::columnIndexFromString($hoja->getHighestDataColumn());

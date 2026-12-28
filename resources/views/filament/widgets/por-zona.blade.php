@@ -5,7 +5,7 @@
         @endunless
         <div class="sf-scroll">
             <table class="sf-tabla">
-                <thead><tr><th>Zona</th><th class="sf-num">Participaciones</th><th class="sf-num">Meta</th><th class="sf-num">Metas cumplidas</th><th class="sf-num">Sin formación</th></tr></thead>
+                <thead><tr><th>Zona</th><th class="sf-num">Participaciones</th><th class="sf-num">Meta</th><th class="sf-num" title="Cruces de tema y renglón del PAEF con meta que ya la alcanzaron">Casillas cumplidas</th><th class="sf-num">Sin formación</th></tr></thead>
                 <tbody>
                 @foreach ($zonas as $z)
                     <tr>

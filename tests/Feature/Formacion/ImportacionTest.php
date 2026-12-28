@@ -3,6 +3,9 @@
 namespace Tests\Feature\Formacion;
 
 use App\Enums\EstatusEvento;
+use App\Filament\Resources\FiguraResource\Pages\ListFiguras;
+use App\Filament\Resources\PaefResource\Pages\ListPaefs;
+use App\Filament\Resources\RafImportacionResource\Pages\ListImportaciones;
 use App\Models\Anotacion;
 use App\Models\Constancia;
 use App\Models\Evento;
@@ -10,15 +13,21 @@ use App\Models\Figura;
 use App\Models\Paef;
 use App\Models\RafEvento;
 use App\Models\RafRegistro;
+use App\Models\RolOperativo;
 use App\Models\TemaPaef;
+use App\Models\User;
 use App\Services\Avance;
 use App\Services\Clasificador;
 use App\Services\DistribuidorMetas;
 use App\Services\ImportadorFiguras;
 use App\Services\ImportadorPaef;
 use App\Services\ImportadorRaf;
+use App\Support\FormatosImportacion;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Livewire\Livewire;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use RuntimeException;
 
 class ImportacionTest extends FormacionTestCase
@@ -109,14 +118,15 @@ class ImportacionTest extends FormacionTestCase
         $this->assertSame([1, 15], [Paef::count(), (int) $paef->metas()->sum('meta')]);
     }
 
-    public function test_avance_cuenta_por_zona_organizadora_o_por_zona_de_la_figura(): void
+    public function test_avance_cuenta_en_la_zona_de_la_figura_aunque_otra_organice_el_evento(): void
     {
         $this->raf([['icvecz' => 0, 'cz' => 'TODAS', 'ClaveEvento' => 'EST-17-00-001-26', 'icveczParticipante' => 3]]);
         $tema = TemaPaef::where('codigo', 'E07')->value('id');
         $a = app(Avance::class);
-        $this->assertSame(1, array_sum($a->participaciones(2026, 0)[$tema]));
-        $this->assertSame([], $a->participaciones(2026, 3));
-        $this->assertSame(1, array_sum($a->participaciones(2026, 3, [], Avance::FIGURA)[$tema]));
+
+        $this->assertSame([], $a->participaciones(2026, 0));
+        $this->assertSame(1, array_sum($a->participaciones(2026, 3)[$tema]));
+        $this->assertSame(1, $a->balance(Paef::firstOrCreate(['ejercicio' => 2026], ['estatus' => 'vigente']), 2)['celdas'][$tema][3]['acum']);
     }
 
     public function test_la_agenda_se_confirma_con_la_clave_del_raf(): void
@@ -151,6 +161,66 @@ class ImportacionTest extends FormacionTestCase
         $s->sincronizar(config('database.default'), 'figurasOperativas_MOR');
         $this->assertSame(0, $f->fresh()->coordinacion_zona_id);
         $this->assertSame('CZ', $s->revisarColumnas(config('database.default'), 'figurasOperativas_MOR')['zona']);
+    }
+
+    public function test_exportacion_de_acreditacion_y_powerbi_con_titulo_arriba_de_los_encabezados(): void
+    {
+        $ruta = $this->excel([
+            'DB Acreditación' => [
+                ['Listado de datos de [Acreditacion].[dbo].[ViewFiguras]'], [null],
+                ['IDFIGURA', 'RFC', 'PATERNO', 'MATERNO', 'NOMBRE', 'ESCOLARIDAD', 'CZ', 'ROL', 'DESCROL', 'DESCSITUACION', 'TIPOVINCULACION', 'FROL'],
+                [11, 'AAAA800101AA1', 'ALFA', 'BETA', 'ANA', 24, 3, 155, 'PVS QUE APOYA EN ASESORIA EDUCATIVA HISPANOHABLANTE', 'ACTIVO   ', 3, 46045],
+            ],
+            'SASA PowerBI' => [
+                ['Listado de [SASABI].[dbo].[FigurasOperativas_MOR]'], [null],
+                ['idFigOp', 'cRFC', 'cPaterno', 'cMaterno', 'cNombre', 'iCveCZ', 'cDesCZ', 'iCveRolFO', 'cDesRolFO', 'cDesSituacion', 'cDesAntEscolares', 'cDesVincula', 'cEMail', 'fRol'],
+                [22, 'BBBB800101BB2', 'GAMA', 'NULL', 'BEA', 4, 'JOJUTLA', 157, 'PVS QUE APOYA EN LA APLICACION DE EXAMENES', 'BAJA', 'LICENCIATURA COMPLETA', 'VOLUNTARIO CON SUBSIDIO', 'NULL', 'NULL'],
+            ],
+        ]);
+
+        $cuenta = app(ImportadorFiguras::class)->importar($ruta);
+
+        $this->assertSame(2, $cuenta['nuevas']);
+        $ana = Figura::withoutGlobalScopes()->where('rfc', 'AAAA800101AA1')->firstOrFail();
+        $this->assertSame(
+            [11, 'ALFA BETA ANA', 3, RolOperativo::where('id_rol', 155)->value('id'), 'ACTIVO', true, '2026-01-23', null, null, 'sasa'],
+            [$ana->id_figura_sasa, $ana->nombre_completo, $ana->coordinacion_zona_id, $ana->rol_operativo_id, $ana->situacion, $ana->activa, $ana->fecha_rol?->format('Y-m-d'), $ana->escolaridad, $ana->tipo_vinculacion, $ana->origen],
+        );
+        $bea = Figura::withoutGlobalScopes()->where('rfc', 'BBBB800101BB2')->firstOrFail();
+        $this->assertSame(
+            [22, 'GAMA', null, 'BEA', 'GAMA BEA', 4, RolOperativo::where('id_rol', 157)->value('id'), false, null, null, 'LICENCIATURA COMPLETA', 'VOLUNTARIO CON SUBSIDIO', 'sasa'],
+            [$bea->id_figura_sasa, $bea->paterno, $bea->materno, $bea->nombre, $bea->nombre_completo, $bea->coordinacion_zona_id, $bea->rol_operativo_id, $bea->activa, $bea->email, $bea->fecha_rol, $bea->escolaridad, $bea->tipo_vinculacion, $bea->origen],
+        );
+    }
+
+    public function test_cada_importacion_explica_las_columnas_que_necesita(): void
+    {
+        $this->actingAs(User::factory()->direccion()->create());
+
+        Livewire::test(ListFiguras::class)->mountAction('importar')->assertMountedActionModalSee(['¿Qué debe traer el archivo?', 'DESCSITUACION']);
+        Livewire::test(ListImportaciones::class)->mountAction('importar')->assertMountedActionModalSee(['RfcParticipante', 'idRolParticipante']);
+        Livewire::test(ListPaefs::class)->mountAction('importar')->assertMountedActionModalSee('1ER TRIMESTRE');
+    }
+
+    public function test_la_plantilla_del_padron_se_importa_tal_cual_con_sus_hojas_de_ayuda(): void
+    {
+        $ruta = tempnam(sys_get_temp_dir(), 'sefe').'.xlsx';
+        ob_start();
+        FormatosImportacion::plantillaFiguras()->sendContent();
+        file_put_contents($ruta, ob_get_clean());
+        $libro = IOFactory::load($ruta);
+        $this->assertSame(['Figuras', 'Instrucciones', 'Zonas', 'Roles'], $libro->getSheetNames());
+        $libro->getSheetByName('Figuras')?->fromArray(['AAAA800101AA1', null, 'ALFA', 'BETA', 'ANA', 'M', '7771234567', 'ana@example.com', 'CUERNAVACA', null, 3, 155], null, 'A2');
+        (new Xlsx($libro))->save($ruta);
+
+        $cuenta = app(ImportadorFiguras::class)->importar($ruta);
+
+        $this->assertSame([1, 0], [$cuenta['nuevas'], $cuenta['omitidas']]);
+        $ana = Figura::withoutGlobalScopes()->where('rfc', 'AAAA800101AA1')->firstOrFail();
+        $this->assertSame(
+            ['ALFA BETA ANA', '7771234567', 'ana@example.com', 3, RolOperativo::where('id_rol', 155)->value('id')],
+            [$ana->nombre_completo, $ana->telefono, $ana->email, $ana->coordinacion_zona_id, $ana->rol_operativo_id],
+        );
     }
 
     public function test_libro_bd_formacion_trae_padron_constancias_y_encuesta(): void

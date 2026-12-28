@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 use PhpOffice\PhpSpreadsheet\Shared\Date as FechaExcel;
 use Throwable;
 
+/** Limpieza de datos de Excel y del RAF: mayúsculas sin acentos, RFC, enteros y fechas en los formatos que llegan. */
 final class Texto
 {
     /** MAYÚSCULAS, sin acentos ni signos y con espacios simples. */

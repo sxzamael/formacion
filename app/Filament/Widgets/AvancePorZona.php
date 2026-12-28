@@ -6,11 +6,12 @@ use App\Filament\Concerns\WidgetDeAvance;
 use App\Services\Avance;
 use Filament\Widgets\Widget;
 
+/** Avance por coordinación de zona, incluidas las Oficinas Estatales. Solo para la Dirección. */
 class AvancePorZona extends Widget
 {
     use WidgetDeAvance;
 
-    protected static ?int $sort = 4;
+    protected static ?int $sort = 6;
 
     protected string $view = 'filament.widgets.por-zona';
 

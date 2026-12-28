@@ -38,11 +38,12 @@ class CatalogosSeeder extends Seeder
             'personal_ie' => ['Personal en Instituto Estatal', 1, 1, 1, 0, 0],
             'tecnico' => ['Personas Técnicas docentes', 1, 1, 1, 0, 0],
         ];
+        $grupos = ['aliadas' => 'voluntarias', 'tecnico' => 'tecnicos', 'personal_cz' => 'personal', 'personal_ie' => 'personal'];
         $orden = 0;
         $idFigura = [];
         foreach ($figuras as $clave => $f) {
             $idFigura[$clave] = FiguraPaef::firstOrCreate(['clave' => $clave], [
-                'nombre' => $f[0], 'requiere_curso' => $f[1], 'requiere_reunion' => $f[2], 'requiere_visita' => $f[3],
+                'nombre' => $f[0], 'grupo' => $grupos[$clave] ?? 'pvs', 'requiere_curso' => $f[1], 'requiere_reunion' => $f[2], 'requiere_visita' => $f[3],
                 'requiere_presencial' => $f[4], 'es_asesoria' => $f[5], 'orden' => ++$orden,
             ])->id;
         }
@@ -68,7 +69,12 @@ class CatalogosSeeder extends Seeder
             [1, 166, 'PVS QUE APOYA EN EL MONITOREO Y ATENCION A DISTANCIA', 'otras_pvs'],
             [2, 1, 'ADMINISTRATIVO', 'personal_ie'],
         ] as [$tipo, $rol, $nombre, $clave]) {
-            RolOperativo::firstOrCreate(['id_tipo_rol' => $tipo, 'id_rol' => $rol], ['nombre' => $nombre, 'figura_paef_id' => $idFigura[$clave]]);
+            $rolOperativo = RolOperativo::firstOrCreate(['id_tipo_rol' => $tipo, 'id_rol' => $rol], ['nombre' => $nombre, 'figura_paef_id' => $idFigura[$clave]]);
+
+            // El padrón crea los roles que no conoce sin renglón del PAEF; aquí se completa sin pisar lo que ya se ajustó.
+            if ($rolOperativo->figura_paef_id === null) {
+                $rolOperativo->update(['figura_paef_id' => $idFigura[$clave]]);
+            }
         }
 
         // [código, nombre, corto, apartado, acción, con meta, patrón del encabezado en el Anexo 1]

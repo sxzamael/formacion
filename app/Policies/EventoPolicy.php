@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Evento;
 use App\Models\User;
 
+/** Agenda: Dirección todo; los demás ven lo de su zona y Oficinas Estatales. El formador modifica solo lo suyo; la coordinación, lo de su zona. */
 class EventoPolicy
 {
     public function viewAny(User $u): bool
